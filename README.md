@@ -9,51 +9,54 @@
 
 *Founded and created by **Himaksh Sharma**.*
 
-**One place for Indian law students.** Ask any legal question in English or Hindi and get an answer traced to the exact section it comes from, with a live view of how the search found it.
+**One place for Indian law.** Talk to LAWTRACE the way you'd talk to a person: *"my boss hasn't paid my salary"*, *"someone hacked my Instagram"*, *"what is res judicata?"*, *"and what's the punishment for it?"*. It finds the exact law, explains it in plain words with citations, gives you steps to act, and shows how it found the answer.
 
 ![Entrance](assets/screenshot-gate.png)
 
 ## What's inside
 
-| Page | What it does |
+| Section | What it does |
 |---|---|
-| **Ask** | Retrieval-augmented Q&A over the Constitution, BNS, BNSS, BSA, Consumer Protection Act, RTI Act, Contract Act and more. Every answer cites `[Act, Section]`; a **Trace** panel shows the question's path through keyword search, meaning search, rank fusion and reranking. Exam-ready mode adds old-law equivalents and cases to cite. |
-| **Simplify** | Paste a clause: jargon is underlined with hover meanings, long sentences are split at every proviso, deadlines and amounts are pulled out. Optional AI rewrite. |
-| **Bare acts** | Browse every provision with a plain-language note, plus a section of the day. |
-| **Old → New** | IPC / CrPC / Evidence Act → BNS / BNSS / BSA converter, both directions. |
-| **Cases** | Timeline of 22 landmark judgments: facts, holding, why it matters. |
-| **Maxims** | Latin maxims as flashcards, plus a ~90-term glossary. |
-| **Clause check** | Upload a rent agreement or contract (PDF/TXT). Risky clauses are flagged with the law behind each concern and a fairness score; download a report. |
-| **Practice** | Auto-generated quizzes on conversions, cases, maxims and provisions. |
-| **About** | Architecture and live evaluation numbers. |
+| **Ask** | A conversational legal assistant. It handles greetings and follow-up questions, understands everyday language, Hindi and Hinglish, answers legal questions from its library with citations, and answers general questions through an AI engine (or Wikipedia when no key is set). A **trace** panel shows each step of the search. Exam-ready mode adds old-law equivalents and cases to cite. |
+| **Library** | 29 bare acts with plain-language notes, 24 step-by-step guides for everyday problems, 38 landmark cases on a timeline, the IPC/CrPC/Evidence Act → BNS/BNSS/BSA converter (103 mappings), Latin maxims and a 90-term glossary. |
+| **Tools** | **Chat with a document**: upload a judgment, act or contract and ask questions with page citations. **Draft a letter**: 8 ready templates (RTI, police complaint, cheque-bounce notice, deposit refund, salary demand, consumer notice, senior-citizen maintenance). **Simplify a clause** and **check an agreement** for unfair terms. |
+| **Study** | Auto-generated practice quizzes and a notebook of saved answers you can export. |
+| **About** | Architecture, the evaluation lab (with ablation study), data sources and AI engine setup. |
 
-![Ask page](assets/screenshot-ask.png)
+![Ask page with trace](assets/screenshot-ask.png)
 
 ## How it works
 
 ```
-Bare acts (PDF) → section-aware chunker → BM25 index + meaning index (TF-IDF, or bge-m3)
-Question (EN / HI / Hinglish) → language bridge → old-law & Article reference resolver
-  → hybrid search → Reciprocal Rank Fusion → rerank → confidence gate (refuses when nothing matches)
-  → answer (Gemini / Ollama / offline extract) → citation verifier
+Question (English / Hindi / Hinglish)
+ → small talk · crisis safety · date & arithmetic           (answered instantly)
+ → follow-up resolution with conversation memory            ("what's the punishment for it?")
+ → language bridge + everyday-to-legal term expansion        ("salary" → wages, employer …)
+ → explicit reference resolver                               (IPC 420 → BNS 318, "section 144", Article 21)
+ → 4 retrieval lanes: BM25 · TF-IDF · LSA · expansion lane   (+ optional neural embeddings)
+ → weighted reciprocal rank fusion → rerank → MMR diversity → confidence tier
+ → route: legal | partial | general
+ → answer: AI engine grounded in retrieved sources, or offline composer
+ → citation verifier (flags any section the AI cites that wasn't retrieved)
 ```
 
-- **Grounded:** the model only sees retrieved sections; citations not in that set are flagged.
-- **Works without any API key:** offline mode composes answers from the matched sections.
-- **Light enough for the free Streamlit Cloud tier.** Heavier dense embeddings and a cross-encoder are one setting away.
+- **530 searchable documents** of six types: sections, guides, concepts, cases, maxims and glossary terms.
+- **Grounded:** legal answers are built only from retrieved sources; the app says when the library doesn't cover something.
+- **Works with no key:** the offline engine composes cited answers; Wikipedia handles general questions.
+- **Any AI engine:** Gemini, Groq, OpenRouter, OpenAI or a local Ollama model, set by the site owner or by a visitor for their own session.
+- **Safe:** crisis language gets helplines (Tele-MANAS 14416, 112) before anything else.
 
 ## Evaluation
 
-`python -m evaluation.run_eval` (56 hand-written questions, including Hindi, Hinglish and old-law references, plus off-topic questions that must be refused):
+`python -m evaluation.run_eval` scores retrieval on 113 legal questions (dev and held-out test) and routing on 133 questions including small talk and general questions. The test split was written before the v2 engine and never used for tuning; fusion weights were chosen by grid search on dev.
 
-| Metric | Value |
-|---|---|
-| Hit@1 | 96.1% |
-| Hit@5 | 100% |
-| MRR | 0.980 |
-| Correct refusals (off-topic) | 100% |
+| Held-out test | Hit@1 | Hit@5 | MRR | Routing accuracy |
+|---|---|---|---|---|
+| LAWTRACE v2 (full system) | 86.0% (95% CI 74–95%) | 100% | 0.917 | 98% |
 
-The keyword lists were refined while building this set, so treat these as development-set numbers. Add fresh questions to `evaluation/eval_set.json` for a fair held-out score. `--ragas` adds RAGAS faithfulness and answer relevancy when an LLM key is set.
+Ablation on the same test questions (Hit@1): BM25 only 86.0%, TF-IDF only 83.7%, LSA only 81.4%, v1 hybrid 83.7%, full v2 86.0%. On this curated, keyword-rich library, plain BM25 is a strong baseline and the configurations are statistically tied; the v2 pipeline's gains show on the dev set (88.6% vs 84.3% for BM25) and in conversation handling. Full tables are in `evaluation/results.md` and the app's Evaluation lab. `--ragas` adds RAGAS faithfulness and answer relevancy when an AI key is set.
+
+![Evaluation lab](assets/screenshot-lab.png)
 
 ## Run locally
 
@@ -64,14 +67,12 @@ streamlit run app.py
 pytest
 ```
 
-Optional: copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add a free Gemini key from [Google AI Studio](https://aistudio.google.com/) for fuller answers and Hindi replies.
+## Turn on the AI engine (2 minutes)
 
-## Deploy on Streamlit Community Cloud (free)
+1. Get a free Gemini key at [Google AI Studio](https://aistudio.google.com/) → *Get API key* → *Create API key*.
+2. On [share.streamlit.io](https://share.streamlit.io), open the app → **⋮ → Settings → Secrets** and paste `GEMINI_API_KEY = "your-key"`. Save.
 
-1. Push this folder to a GitHub repo named `LAWTRACE`.
-2. Go to [share.streamlit.io](https://share.streamlit.io), sign in with GitHub, click **Create app**, pick the repo, branch `main`, main file `app.py`.
-3. Optional: under **Advanced settings → Secrets**, paste `GEMINI_API_KEY = "..."`.
-4. Deploy. Your app gets a `*.streamlit.app` link.
+Locally, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`. Groq (`GROQ_API_KEY`), OpenRouter (`OPENROUTER_API_KEY`) and OpenAI (`OPENAI_API_KEY`) keys also work. Visitors can paste their own key in **Ask → Settings**; it stays in their browser session only.
 
 ## Add the full text of more acts
 
@@ -86,16 +87,19 @@ Restart the app; the new sections are searched and cited automatically.
 ## Project layout
 
 ```
-app.py                     Streamlit app (gate + 9 pages)
-lawtrace/data/             acts, sections, conversions, cases, maxims, glossary (JSON)
-lawtrace/retrieval/        BM25, meaning search, hybrid fusion + rerank
-lawtrace/generation/       prompts, LLM switch (Gemini / Ollama / offline), answer + citation check
-lawtrace/tools/            simplifier, clause scanner, converter + quiz
+app.py                     Streamlit app: entrance + Ask, Library, Tools, Study, About
+lawtrace/conversation.py   small talk, safety, utilities, follow-up resolution, routing
+lawtrace/data/             acts, sections, guides, concepts, cases, conversions, maxims, glossary (JSON)
+lawtrace/retrieval/        BM25, TF-IDF, LSA, expansion, hybrid fusion + rerank + MMR
+lawtrace/generation/       AI engine providers, prompts, offline composer, Wikipedia fallback, orchestrator
+lawtrace/tools/            document chat, drafting studio, simplifier, clause scanner, converter + quiz
 lawtrace/ingestion/        PDF parser and section-aware chunker
 lawtrace/ui/               theme (CSS) and HTML components
-evaluation/                eval set and metrics
-tests/                     unit tests and page smoke tests
+evaluation/                eval set (dev + held-out test), metrics, ablation
+tests/                     engine, tools and real-app (Streamlit AppTest) tests
 ```
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in v2.
 
 ## Disclaimer
 

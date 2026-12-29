@@ -1,0 +1,666 @@
+[
+{
+"act": "Constitution",
+"sec": "12",
+"title": "Definition of 'the State'",
+"text": "For Part III, 'the State' includes the Government and Parliament of India, the Government and Legislature of each State, and all local or other authorities within India or under the control of the Government of India.",
+"plain": "Fundamental Rights are mainly enforceable against the Government and bodies it controls, which courts call 'the State'.",
+"kw": "state definition article 12 authority fundamental rights against whom"
+},
+{
+"act": "Constitution",
+"sec": "16",
+"title": "Equality of opportunity in public employment",
+"text": "There shall be equality of opportunity for all citizens in matters of employment or appointment to any office under the State. No citizen shall be discriminated against on grounds only of religion, race, caste, sex, descent, place of birth or residence. The State may make reservations for backward classes not adequately represented, and for economically weaker sections.",
+"plain": "Government jobs must be open to all equally, with reservations allowed for backward classes and EWS.",
+"kw": "government job equal opportunity reservation employment"
+},
+{
+"act": "Constitution",
+"sec": "23",
+"title": "Prohibition of trafficking and forced labour",
+"text": "Traffic in human beings, begar and other similar forms of forced labour are prohibited, and any contravention is an offence punishable by law.",
+"plain": "Human trafficking and forced or bonded labour are banned.",
+"kw": "trafficking forced labour bonded labour begar"
+},
+{
+"act": "Constitution",
+"sec": "24",
+"title": "Prohibition of child labour in hazardous work",
+"text": "No child below the age of fourteen years shall be employed to work in any factory or mine or engaged in any other hazardous employment.",
+"plain": "Children under 14 cannot be made to work in factories, mines or hazardous jobs.",
+"kw": "child labour under 14 factory work"
+},
+{
+"act": "Constitution",
+"sec": "25",
+"title": "Freedom of religion",
+"text": "Subject to public order, morality and health and other Fundamental Rights, all persons are equally entitled to freedom of conscience and the right freely to profess, practise and propagate religion. The State may regulate secular activities associated with religious practice and provide for social welfare and reform.",
+"plain": "Everyone can follow and spread their religion, within limits of public order, morality and health.",
+"kw": "freedom of religion practise religion conversion faith"
+},
+{
+"act": "Constitution",
+"sec": "29",
+"title": "Protection of interests of minorities",
+"text": "Any section of citizens having a distinct language, script or culture has the right to conserve it. No citizen shall be denied admission to State-maintained or State-aided educational institutions on grounds only of religion, race, caste or language.",
+"plain": "Communities can preserve their language and culture, and cannot be denied admission to government-aided schools on such grounds.",
+"kw": "minority rights culture language admission"
+},
+{
+"act": "Constitution",
+"sec": "30",
+"title": "Right of minorities to establish educational institutions",
+"text": "All minorities, whether based on religion or language, have the right to establish and administer educational institutions of their choice, and the State shall not discriminate against them in granting aid.",
+"plain": "Religious and linguistic minorities can set up and run their own schools and colleges.",
+"kw": "minority institution school college establish administer"
+},
+{
+"act": "Constitution",
+"sec": "44",
+"title": "Uniform Civil Code",
+"text": "The State shall endeavour to secure for citizens a uniform civil code throughout the territory of India. As a Directive Principle, it is not enforceable by courts.",
+"plain": "A goal (not an enforceable right) that all citizens be governed by one civil law on marriage, divorce and inheritance.",
+"kw": "uniform civil code UCC personal law directive principle"
+},
+{
+"act": "Constitution",
+"sec": "48A",
+"title": "Protection of environment",
+"text": "The State shall endeavour to protect and improve the environment and to safeguard the forests and wildlife of the country.",
+"plain": "The State must protect the environment, forests and wildlife.",
+"kw": "environment pollution forest wildlife directive principle"
+},
+{
+"act": "Constitution",
+"sec": "72",
+"title": "Power of the President to grant pardons",
+"text": "The President has the power to grant pardons, reprieves, respites or remissions of punishment, or to suspend, remit or commute the sentence of any person convicted of an offence, including in all cases where the sentence is death. Governors have a similar power under Article 161 for State laws, except for death sentences.",
+"plain": "The President can pardon or reduce a sentence, including a death sentence.",
+"kw": "pardon mercy petition president death sentence clemency"
+},
+{
+"act": "Constitution",
+"sec": "123",
+"title": "Ordinances by the President",
+"text": "When both Houses of Parliament are not in session and the President is satisfied that immediate action is necessary, the President may promulgate an Ordinance having the same force as an Act. It ceases to operate six weeks after Parliament reassembles unless approved.",
+"plain": "When Parliament isn't sitting, the Government can make temporary laws called ordinances, which lapse unless Parliament approves them.",
+"kw": "ordinance president temporary law"
+},
+{
+"act": "Constitution",
+"sec": "129",
+"title": "Supreme Court as a court of record",
+"text": "The Supreme Court shall be a court of record and shall have all the powers of such a court, including the power to punish for contempt of itself. Article 215 gives High Courts the same status.",
+"plain": "The Supreme Court can punish for contempt of court.",
+"kw": "contempt of court court of record"
+},
+{
+"act": "Constitution",
+"sec": "142",
+"title": "Complete justice",
+"text": "The Supreme Court may pass such decree or make such order as is necessary for doing complete justice in any cause or matter pending before it, enforceable throughout India.",
+"plain": "The Supreme Court can pass any order needed to do complete justice, even where no law covers the situation, for example dissolving a broken marriage.",
+"kw": "complete justice article 142 supreme court special power"
+},
+{
+"act": "Constitution",
+"sec": "143",
+"title": "Advisory jurisdiction",
+"text": "The President may refer a question of law or fact of public importance to the Supreme Court for its opinion, which the Court may report after hearing.",
+"plain": "The President can ask the Supreme Court for an advisory opinion.",
+"kw": "presidential reference advisory opinion supreme court"
+},
+{
+"act": "Constitution",
+"sec": "227",
+"title": "Superintendence by High Courts",
+"text": "Every High Court has superintendence over all courts and tribunals throughout its territorial jurisdiction, other than military tribunals.",
+"plain": "High Courts supervise all lower courts and tribunals in their area.",
+"kw": "superintendence high court lower courts article 227"
+},
+{
+"act": "Constitution",
+"sec": "311",
+"title": "Protection of civil servants",
+"text": "No member of a civil service of the Union or a State shall be dismissed or removed by an authority subordinate to that which appointed them, or dismissed, removed or reduced in rank except after an inquiry in which they are informed of the charges and given a reasonable opportunity of being heard, subject to stated exceptions.",
+"plain": "A government employee cannot be dismissed without an inquiry and a chance to be heard.",
+"kw": "government employee dismissal inquiry civil servant"
+},
+{
+"act": "Constitution",
+"sec": "324",
+"title": "Election Commission",
+"text": "The superintendence, direction and control of the preparation of electoral rolls for, and the conduct of, elections to Parliament, State Legislatures and the offices of President and Vice-President are vested in the Election Commission.",
+"plain": "The Election Commission runs national and state elections.",
+"kw": "election commission elections voting"
+},
+{
+"act": "Constitution",
+"sec": "326",
+"title": "Adult suffrage",
+"text": "Elections to the Lok Sabha and State Legislative Assemblies shall be on the basis of adult suffrage: every citizen who is not less than eighteen years of age and not otherwise disqualified is entitled to be registered as a voter.",
+"plain": "Every citizen aged 18 or above has the right to vote.",
+"kw": "right to vote 18 years voter adult suffrage"
+},
+{
+"act": "Constitution",
+"sec": "352",
+"title": "Proclamation of Emergency",
+"text": "If the President is satisfied that a grave emergency exists threatening the security of India by war, external aggression or armed rebellion, the President may proclaim an Emergency on the written advice of the Union Cabinet. It must be approved by both Houses by special majority within one month.",
+"plain": "A national emergency can be declared only for war, external aggression or armed rebellion, and Parliament must approve it.",
+"kw": "national emergency article 352 war armed rebellion"
+},
+{
+"act": "Constitution",
+"sec": "356",
+"title": "President's Rule in States",
+"text": "If the President is satisfied that the government of a State cannot be carried on in accordance with the Constitution, the President may assume the functions of the State Government. The proclamation must be approved by Parliament within two months, and is subject to judicial review (S.R. Bommai, 1994).",
+"plain": "The Centre can take over a State's government if constitutional machinery fails, but courts can review it.",
+"kw": "president rule state emergency article 356"
+},
+{
+"act": "Constitution",
+"sec": "370",
+"title": "Temporary provisions for Jammu and Kashmir",
+"text": "Article 370 gave special status to Jammu and Kashmir. In August 2019, the President by order applied the whole Constitution to the State and Parliament reorganised it into Union Territories. The Supreme Court upheld the abrogation in In Re: Article 370 (2023).",
+"plain": "Jammu and Kashmir's special status ended in 2019, and the Supreme Court upheld this in 2023.",
+"kw": "article 370 kashmir special status abrogation"
+},
+{
+"act": "BNS",
+"sec": "62",
+"title": "Attempt to commit offences",
+"text": "Whoever attempts to commit an offence punishable with imprisonment for life or imprisonment, where no express provision is made for the attempt, shall be punished with up to one-half of the longest term provided for that offence, or fine, or both.",
+"plain": "Trying to commit a crime is punishable with up to half the maximum sentence for that crime.",
+"kw": "attempt to commit crime attempt offence IPC 511"
+},
+{
+"act": "BNS",
+"sec": "75",
+"title": "Sexual harassment",
+"text": "A man who commits physical contact and advances involving unwelcome and explicit sexual overtures, demands or requests sexual favours, shows pornography against a woman's will, or makes sexually coloured remarks commits sexual harassment. The first three are punishable with rigorous imprisonment up to three years, or fine, or both; sexually coloured remarks with imprisonment up to one year, or fine, or both.",
+"plain": "Unwanted sexual touching, demands for sexual favours, showing porn or sexual remarks to a woman are crimes.",
+"kw": "sexual harassment eve teasing remarks touching IPC 354A"
+},
+{
+"act": "BNS",
+"sec": "77",
+"title": "Voyeurism",
+"text": "A man who watches or captures the image of a woman engaging in a private act in circumstances where she would usually expect not to be observed, or disseminates such image, is punishable on first conviction with imprisonment of one to three years and fine, and on subsequent conviction three to seven years and fine.",
+"plain": "Secretly watching, filming or sharing images of a woman in a private moment is punishable with 1 to 3 years.",
+"kw": "voyeurism hidden camera recording private video IPC 354C"
+},
+{
+"act": "BNS",
+"sec": "108",
+"title": "Abetment of suicide",
+"text": "If any person commits suicide, whoever abets the commission of such suicide shall be punished with imprisonment up to ten years and fine.",
+"plain": "Driving or helping someone to suicide is a serious crime, punishable with up to 10 years.",
+"kw": "abetment of suicide IPC 306"
+},
+{
+"act": "BNS",
+"sec": "109",
+"title": "Attempt to murder",
+"text": "Whoever does any act with such intention or knowledge, and in such circumstances, that if death were caused they would be guilty of murder, shall be punished with imprisonment up to ten years and fine; if hurt is caused, with imprisonment for life or as above.",
+"plain": "Attempt to murder is punishable with up to 10 years, or life imprisonment if the victim is hurt.",
+"kw": "attempt to murder IPC 307 tried to kill"
+},
+{
+"act": "BNS",
+"sec": "111",
+"title": "Organised crime",
+"text": "Continuing unlawful activity such as kidnapping, robbery, vehicle theft, extortion, land grabbing, contract killing, economic offences, cyber-crimes or trafficking, by an organised crime syndicate using violence, threats or other unlawful means for material benefit, is organised crime. If it results in death, the punishment is death or imprisonment for life and fine of not less than ten lakh rupees; otherwise, imprisonment of not less than five years up to life and fine of not less than five lakh rupees.",
+"plain": "A new offence for crime syndicates, with punishment from 5 years up to life or death.",
+"kw": "organised crime gang syndicate new offence"
+},
+{
+"act": "BNS",
+"sec": "113",
+"title": "Terrorist act",
+"text": "Doing any act with intent to threaten the unity, integrity, sovereignty, security or economic security of India, or to strike terror among the people, by bombs, firearms or other means causing death, injury, damage or disruption, is a terrorist act. If death results, punishment is death or imprisonment for life without parole and fine of not less than ten lakh rupees; otherwise, five years to life and fine of not less than five lakh rupees.",
+"plain": "Terrorism is now defined in the general criminal code, with punishment up to death.",
+"kw": "terrorism terrorist act new offence"
+},
+{
+"act": "BNS",
+"sec": "118",
+"title": "Hurt or grievous hurt by dangerous weapons",
+"text": "Voluntarily causing hurt by any instrument for shooting, stabbing or cutting, or any instrument likely to cause death, or by fire, heated substance, poison or corrosive substance, is punishable with imprisonment up to three years, or fine up to twenty thousand rupees, or both. Causing grievous hurt by such means is punishable with imprisonment for life, or imprisonment of one to ten years, and fine.",
+"plain": "Injuring someone with a knife, gun, fire or poison is punished more severely than simple hurt.",
+"kw": "hurt with weapon knife attack stabbing IPC 324 326"
+},
+{
+"act": "BNS",
+"sec": "124",
+"title": "Acid attack",
+"text": "Causing permanent or partial damage, deformity, burns, maiming or disfigurement by throwing acid or administering it is punishable with imprisonment of not less than ten years, which may extend to life, and fine, which must be just and reasonable to meet medical expenses and be paid to the victim. Throwing or attempting to throw acid with intent to cause such injury is punishable with five to seven years and fine.",
+"plain": "An acid attack carries a minimum of 10 years, and the fine goes to the victim for treatment.",
+"kw": "acid attack IPC 326A punishment"
+},
+{
+"act": "BNS",
+"sec": "126",
+"title": "Wrongful restraint",
+"text": "Voluntarily obstructing any person so as to prevent them from proceeding in any direction in which they have a right to proceed is wrongful restraint, punishable with simple imprisonment up to one month, or fine up to five thousand rupees, or both.",
+"plain": "Stopping someone from going where they have a right to go is wrongful restraint.",
+"kw": "wrongful restraint blocking way IPC 341"
+},
+{
+"act": "BNS",
+"sec": "127",
+"title": "Wrongful confinement",
+"text": "Wrongfully restraining a person so as to prevent them from proceeding beyond certain limits is wrongful confinement, punishable with imprisonment up to one year, or fine up to five thousand rupees, or both, with higher punishment for longer confinement.",
+"plain": "Locking someone in or keeping them from leaving a place is wrongful confinement.",
+"kw": "wrongful confinement locked in illegal detention IPC 342"
+},
+{
+"act": "BNS",
+"sec": "131",
+"title": "Assault or criminal force",
+"text": "Whoever assaults or uses criminal force on any person, otherwise than on grave and sudden provocation, shall be punished with imprisonment up to three months, or fine up to one thousand rupees, or both.",
+"plain": "Attacking or using force on someone, even without injury, is punishable with up to 3 months.",
+"kw": "assault push slap criminal force IPC 352"
+},
+{
+"act": "BNS",
+"sec": "137",
+"title": "Kidnapping",
+"text": "Kidnapping is of two kinds: kidnapping from India, and kidnapping from lawful guardianship (taking or enticing a child or person of unsound mind out of the keeping of their lawful guardian without consent). Whoever kidnaps any person shall be punished with imprisonment up to seven years and fine.",
+"plain": "Taking a child away from their parents or guardian without consent is kidnapping: up to 7 years.",
+"kw": "kidnapping child taken away IPC 363"
+},
+{
+"act": "BNS",
+"sec": "140",
+"title": "Kidnapping for murder or ransom",
+"text": "Kidnapping or abducting a person in order to murder them is punishable with imprisonment for life or rigorous imprisonment up to ten years and fine. Kidnapping or abducting a person and threatening to cause death or hurt to compel the Government or any person to pay a ransom is punishable with death or imprisonment for life and fine.",
+"plain": "Kidnapping for ransom can be punished with life imprisonment or death.",
+"kw": "kidnapping for ransom IPC 364A"
+},
+{
+"act": "BNS",
+"sec": "143",
+"title": "Trafficking of persons",
+"text": "Recruiting, transporting, harbouring, transferring or receiving a person by threats, force, coercion, abduction, fraud, deception, abuse of power or inducement, for exploitation, is trafficking. It is punishable with rigorous imprisonment of not less than seven years, up to ten years, and fine, with higher punishment where more than one person or a child is trafficked.",
+"plain": "Human trafficking carries at least 7 years, more if children are involved.",
+"kw": "human trafficking IPC 370"
+},
+{
+"act": "BNS",
+"sec": "189",
+"title": "Unlawful assembly",
+"text": "An assembly of five or more persons is unlawful if their common object is to overawe the Government by criminal force, resist the execution of law, commit mischief or criminal trespass, take possession of property by force, or compel a person to do what they are not legally bound to do. Being a member of an unlawful assembly is punishable with imprisonment up to six months, or fine, or both. Under Section 190, every member is guilty of an offence committed in prosecution of the common object.",
+"plain": "Five or more people gathering to commit a crime form an unlawful assembly, and each member can be held liable.",
+"kw": "unlawful assembly common object IPC 141 149 protest"
+},
+{
+"act": "BNS",
+"sec": "190",
+"title": "Every member of unlawful assembly guilty of offence committed in prosecution of common object",
+"text": "If an offence is committed by any member of an unlawful assembly in prosecution of the common object of that assembly, or such as the members knew was likely to be committed in prosecution of that object, every person who at the time was a member of the assembly is guilty of that offence.",
+"plain": "In a group crime with a shared aim, every member present can be held guilty of the offence, even without doing the act personally.",
+"kw": "common object vicarious liability unlawful assembly IPC 149 group"
+},
+{
+"act": "BNS",
+"sec": "191",
+"title": "Rioting",
+"text": "Whenever force or violence is used by an unlawful assembly, every member is guilty of rioting, punishable with imprisonment up to two years, or fine, or both; rioting armed with a deadly weapon is punishable with imprisonment up to five years, or fine, or both.",
+"plain": "Violence by an unlawful assembly is rioting: up to 2 years, or 5 years if armed.",
+"kw": "rioting riot violence IPC 147 148"
+},
+{
+"act": "BNS",
+"sec": "196",
+"title": "Promoting enmity between groups",
+"text": "Promoting, by words, signs, visible representations or electronic communication, disharmony or feelings of enmity, hatred or ill-will between groups on grounds of religion, race, place of birth, residence, language, caste or community, or doing acts prejudicial to harmony, is punishable with imprisonment up to three years, or fine, or both; if committed in a place of worship or religious assembly, up to five years and fine.",
+"plain": "Spreading hatred between religions, castes or communities, including online, is punishable with up to 3 years.",
+"kw": "hate speech promoting enmity communal IPC 153A"
+},
+{
+"act": "BNS",
+"sec": "221",
+"title": "Obstructing a public servant",
+"text": "Whoever voluntarily obstructs any public servant in the discharge of public functions shall be punished with imprisonment up to three months, or fine up to two thousand five hundred rupees, or both.",
+"plain": "Obstructing a government official doing their job can mean up to 3 months.",
+"kw": "obstructing police public servant IPC 186"
+},
+{
+"act": "BNS",
+"sec": "226",
+"title": "Attempt to commit suicide to compel or restrain a public servant",
+"text": "Whoever attempts to commit suicide with intent to compel or restrain any public servant from discharging official duty is punishable with simple imprisonment up to one year, or fine, or both, or community service. The general offence of attempted suicide in IPC Section 309 was not carried into the BNS; the Mental Healthcare Act, 2017 (Section 115) presumes severe stress in a person who attempts suicide.",
+"plain": "Attempting suicide is not generally a crime under the BNS. Only attempting it to pressure an official is punished. If you or someone you know is struggling, please reach out to Tele-MANAS at 14416.",
+"kw": "attempt to suicide IPC 309 decriminalised mental healthcare act"
+},
+{
+"act": "BNS",
+"sec": "229",
+"title": "False evidence",
+"text": "Whoever intentionally gives false evidence or fabricates false evidence for use in a judicial proceeding shall be punished with imprisonment up to seven years and fine up to ten thousand rupees; in any other case, imprisonment up to three years and fine up to five thousand rupees.",
+"plain": "Lying in court or fabricating evidence is punishable with up to 7 years.",
+"kw": "false evidence perjury lying in court IPC 193"
+},
+{
+"act": "BNS",
+"sec": "238",
+"title": "Causing disappearance of evidence",
+"text": "Whoever, knowing or having reason to believe an offence has been committed, causes evidence of it to disappear or gives false information to screen the offender, is punishable depending on the gravity of the original offence: up to seven years and fine if it is punishable with death; up to three years and fine if punishable with life or up to ten years.",
+"plain": "Destroying evidence or hiding a criminal is a separate crime.",
+"kw": "destroying evidence tampering IPC 201"
+},
+{
+"act": "BNS",
+"sec": "270",
+"title": "Public nuisance",
+"text": "A person is guilty of public nuisance who does any act or is guilty of an illegal omission which causes common injury, danger or annoyance to the public or people in the vicinity. Where not otherwise punishable, it attracts fine up to one thousand rupees (Section 292).",
+"plain": "Causing common annoyance or danger to the public is public nuisance.",
+"kw": "public nuisance noise IPC 268"
+},
+{
+"act": "BNS",
+"sec": "281",
+"title": "Rash driving on a public way",
+"text": "Whoever drives any vehicle or rides on any public way in a manner so rash or negligent as to endanger human life or likely to cause hurt shall be punished with imprisonment up to six months, or fine up to one thousand rupees, or both.",
+"plain": "Rash or negligent driving that endangers life: up to 6 months or ₹1,000 fine.",
+"kw": "rash driving negligent driving IPC 279"
+},
+{
+"act": "BNS",
+"sec": "296",
+"title": "Obscene acts in public",
+"text": "Whoever, to the annoyance of others, does any obscene act in any public place, or sings, recites or utters any obscene song or words in or near a public place, shall be punished with imprisonment up to three months, or fine up to one thousand rupees, or both.",
+"plain": "Obscene acts or songs in public can mean up to 3 months.",
+"kw": "obscene act public place IPC 294"
+},
+{
+"act": "BNS",
+"sec": "299",
+"title": "Deliberate acts to outrage religious feelings",
+"text": "Whoever, with deliberate and malicious intention of outraging the religious feelings of any class of citizens, insults or attempts to insult their religion or religious beliefs by words, signs, visible representations or electronic means, shall be punished with imprisonment up to three years, or fine, or both.",
+"plain": "Deliberately insulting a religion to hurt its followers is punishable with up to 3 years.",
+"kw": "hurting religious sentiments blasphemy IPC 295A"
+},
+{
+"act": "BNS",
+"sec": "310",
+"title": "Dacoity",
+"text": "When five or more persons conjointly commit or attempt to commit robbery, every such person is guilty of dacoity, punishable with imprisonment for life or rigorous imprisonment up to ten years and fine.",
+"plain": "Robbery by five or more people is dacoity, punishable with up to life imprisonment.",
+"kw": "dacoity gang robbery IPC 395"
+},
+{
+"act": "BNS",
+"sec": "314",
+"title": "Dishonest misappropriation of property",
+"text": "Whoever dishonestly misappropriates or converts to their own use any movable property shall be punished with imprisonment of six months to two years and fine.",
+"plain": "Keeping or using someone's property dishonestly, for example a found wallet, can mean 6 months to 2 years.",
+"kw": "misappropriation found property keeping lost item IPC 403"
+},
+{
+"act": "BNS",
+"sec": "317",
+"title": "Stolen property",
+"text": "Dishonestly receiving or retaining any stolen property, knowing or having reason to believe it to be stolen, is punishable with imprisonment up to three years, or fine, or both.",
+"plain": "Knowingly buying or keeping stolen goods is a crime.",
+"kw": "stolen property receiving buying stolen phone IPC 411"
+},
+{
+"act": "BNS",
+"sec": "324",
+"title": "Mischief",
+"text": "Whoever, intending or knowing it is likely to cause wrongful loss or damage to the public or any person, causes the destruction of property or any change in it that diminishes its value or utility, commits mischief, punishable with imprisonment up to six months, or fine, or both, with higher punishment for greater damage.",
+"plain": "Deliberately damaging someone's property is mischief.",
+"kw": "mischief property damage vandalism IPC 427"
+},
+{
+"act": "BNS",
+"sec": "336",
+"title": "Forgery",
+"text": "Making a false document or false electronic record, or part of one, with intent to cause damage or injury, to support a claim, or to commit fraud, is forgery, punishable with imprisonment up to two years, or fine, or both; forgery for the purpose of cheating is punishable with imprisonment up to seven years and fine. Using a forged document as genuine is punished as forgery (Section 340).",
+"plain": "Making fake documents or signatures is forgery: up to 7 years if done to cheat.",
+"kw": "forgery fake document fake signature IPC 463 465 468 471"
+},
+{
+"act": "BNS",
+"sec": "340",
+"title": "Forged document or electronic record and using it as genuine",
+"text": "A false document or electronic record made wholly or partly by forgery is a forged document. Whoever fraudulently or dishonestly uses as genuine any document or electronic record which they know or have reason to believe to be forged shall be punished in the same manner as if they had forged it.",
+"plain": "Knowingly using a fake document is punished the same as making it.",
+"kw": "using forged document fake certificate IPC 471"
+},
+{
+"act": "BNS",
+"sec": "352",
+"title": "Intentional insult to provoke breach of peace",
+"text": "Whoever intentionally insults, and thereby gives provocation to any person, intending or knowing it is likely that the provocation will cause them to break the public peace or commit any other offence, shall be punished with imprisonment up to two years, or fine, or both.",
+"plain": "Insulting someone deliberately to provoke a fight can mean up to 2 years.",
+"kw": "insult abuse gaali provoke IPC 504"
+},
+{
+"act": "BNS",
+"sec": "353",
+"title": "Statements conducing to public mischief",
+"text": "Whoever makes, publishes or circulates any statement, false information, rumour or report, including through electronic means, with intent to cause fear or alarm to the public, or to incite any class to commit an offence against another, or to promote enmity between groups, shall be punished with imprisonment up to three years, or fine, or both.",
+"plain": "Spreading false news or rumours to cause panic or hatred, including on WhatsApp or social media, is punishable with up to 3 years.",
+"kw": "fake news rumour misinformation whatsapp forward IPC 505"
+},
+{
+"act": "BNS",
+"sec": "178",
+"title": "Counterfeiting currency",
+"text": "Whoever counterfeits, or knowingly performs any part of the process of counterfeiting, any coin, stamp issued by Government, currency note or bank note shall be punished with imprisonment for life, or imprisonment up to ten years, and fine.",
+"plain": "Making fake currency notes can be punished with life imprisonment.",
+"kw": "fake currency counterfeit notes IPC 489A"
+},
+{
+"act": "BNSS",
+"sec": "43",
+"title": "How arrest is made; use of handcuffs",
+"text": "In making an arrest, the police officer shall touch or confine the person unless they submit. Where a woman is arrested, unless circumstances indicate otherwise, only a woman police officer shall touch her. The officer may use handcuffs, keeping in view the nature and gravity of the offence, on a person who is a habitual or repeat offender, has escaped custody, or has committed offences such as organised crime, terrorist acts, drug-related crime or offences against the State. Save in exceptional circumstances, no woman shall be arrested after sunset and before sunrise; in such circumstances a woman police officer must obtain the prior permission of the Judicial Magistrate.",
+"plain": "Police may handcuff only in limited cases such as habitual offenders, escape risks or very serious crimes. Women should not be arrested between sunset and sunrise except in exceptional cases with a Magistrate's permission.",
+"kw": "handcuffs arrest procedure woman arrest CrPC 46 woman arrest night sunset"
+},
+{
+"act": "BNSS",
+"sec": "105",
+"title": "Audio-video recording of search and seizure",
+"text": "The process of conducting a search, or of taking possession of any property, article or thing, including the preparation of the list of seized items and its signing by witnesses, shall be recorded through any audio-video electronic means, preferably a mobile phone, and the recording forwarded to the Magistrate without delay.",
+"plain": "Police searches and seizures must be video-recorded.",
+"kw": "search seizure video recording raid police search"
+},
+{
+"act": "BNSS",
+"sec": "163",
+"title": "Prohibitory orders in urgent cases of nuisance or apprehended danger",
+"text": "A District Magistrate, Sub-divisional Magistrate or other empowered Executive Magistrate may, in urgent cases, by written order direct any person to abstain from an act, or to take order with property, to prevent obstruction, annoyance, injury, danger to life or health, disturbance of public tranquillity, riot or affray. Such an order remains in force for up to two months, extendable by the State Government up to six months.",
+"plain": "Officials can impose temporary prohibitory orders (old 'Section 144') to prevent violence or danger, usually for up to two months.",
+"kw": "section 144 prohibitory order curfew gathering ban CrPC 144"
+},
+{
+"act": "BNSS",
+"sec": "174",
+"title": "Non-cognizable cases",
+"text": "When information about a non-cognizable offence is given, the officer in charge shall enter the substance in a register, refer the informant to the Magistrate, and forward the daily diary report of all such cases fortnightly to the Magistrate. No police officer shall investigate a non-cognizable case without the order of a Magistrate.",
+"plain": "For minor (non-cognizable) offences, police record your complaint and send you to the Magistrate; they need a court order to investigate.",
+"kw": "non cognizable complaint NCR police CrPC 155"
+},
+{
+"act": "BNSS",
+"sec": "175",
+"title": "Police power to investigate; Magistrate may order investigation",
+"text": "Any officer in charge of a police station may investigate a cognizable case without a Magistrate's order. Under Section 175(3), a Magistrate empowered to take cognizance may order such an investigation on an application supported by an affidavit, after making such inquiry as considered necessary and considering the submissions of the police officer.",
+"plain": "If police won't act on a cognizable offence, you can apply (with an affidavit) to the Magistrate to order an investigation. This replaced CrPC 156(3).",
+"kw": "magistrate order investigation police not acting FIR refused CrPC 156(3) 175(3) application"
+},
+{
+"act": "BNSS",
+"sec": "218",
+"title": "Sanction to prosecute judges and public servants",
+"text": "No court shall take cognizance of an offence alleged to have been committed by a judge or a public servant not removable except with government sanction, while acting in discharge of official duty, without previous sanction of the appropriate Government. The Government must decide on a request within one hundred and twenty days, failing which sanction is deemed to have been accorded.",
+"plain": "Prosecuting a public servant for official acts needs government sanction; if the Government doesn't decide in 120 days, sanction is treated as given.",
+"kw": "sanction prosecution public servant officer CrPC 197"
+},
+{
+"act": "BNSS",
+"sec": "223",
+"title": "Complaint to a Magistrate",
+"text": "A Magistrate taking cognizance on a complaint shall examine the complainant and witnesses on oath. No cognizance shall be taken without giving the accused an opportunity of being heard. Complaints against public servants for acts in official duty require a report from the superior officer and the public servant's version.",
+"plain": "You can file a criminal complaint directly with a Magistrate; the accused must now be heard before the court takes cognizance.",
+"kw": "private complaint magistrate criminal complaint CrPC 200"
+},
+{
+"act": "BNSS",
+"sec": "359",
+"title": "Compounding of offences",
+"text": "Offences listed in the tables may be compounded (settled) by the persons specified, some without and some with the permission of the court. The composition has the effect of an acquittal.",
+"plain": "Some offences can be settled between the parties, with or without court permission.",
+"kw": "compromise settle case compounding CrPC 320"
+},
+{
+"act": "BNSS",
+"sec": "396",
+"title": "Victim compensation scheme",
+"text": "Every State Government, in coordination with the Central Government, shall prepare a scheme to provide funds for compensating victims or dependants who have suffered loss or injury from crime and require rehabilitation. Victims can apply to the District or State Legal Services Authority even where the offender is not traced.",
+"plain": "Crime victims can get compensation from the State through the Legal Services Authority, even if the offender isn't caught.",
+"kw": "victim compensation scheme legal services CrPC 357A"
+},
+{
+"act": "BNSS",
+"sec": "398",
+"title": "Witness protection scheme",
+"text": "Every State Government shall prepare and notify a Witness Protection Scheme for the State with a view to ensuring the protection of witnesses.",
+"plain": "States must have schemes to protect witnesses.",
+"kw": "witness protection threat witness"
+},
+{
+"act": "BNSS",
+"sec": "530",
+"title": "Trials and proceedings in electronic mode",
+"text": "All trials, inquiries and proceedings, including issue of summons and warrants, examination of complainants and witnesses, and recording of evidence, may be held in electronic mode by use of electronic communication or audio-video electronic means.",
+"plain": "Court proceedings, summons and evidence can now be done electronically, including by video.",
+"kw": "virtual hearing online court electronic summons video trial"
+},
+{
+"act": "BSA",
+"sec": "26",
+"title": "Dying declaration and other statements of persons who cannot be called",
+"text": "Statements, written or verbal, of relevant facts made by a person who is dead, cannot be found, or has become incapable of giving evidence, are themselves relevant facts in specified cases, including when the statement is made by a person as to the cause of their death or the circumstances of the transaction resulting in death, whether or not they expected death at the time.",
+"plain": "A dying person's statement about how they came to die can be used as evidence.",
+"kw": "dying declaration IEA 32 statement before death"
+},
+{
+"act": "BSA",
+"sec": "117",
+"title": "Presumption as to abetment of suicide by a married woman",
+"text": "When the question is whether the suicide of a woman was abetted by her husband or his relatives, and it is shown that she committed suicide within seven years of marriage and was subjected to cruelty by them, the court may presume that the suicide was abetted by them.",
+"plain": "If a married woman dies by suicide within 7 years of marriage after cruelty, the court may presume the husband or in-laws abetted it.",
+"kw": "presumption abetment suicide married woman IEA 113A"
+},
+{
+"act": "BSA",
+"sec": "118",
+"title": "Presumption as to dowry death",
+"text": "When the question is whether a person committed the dowry death of a woman, and it is shown that soon before her death she was subjected to cruelty or harassment by that person in connection with a demand for dowry, the court shall presume that the person caused the dowry death.",
+"plain": "In a dowry death case, the court must presume the person who harassed her for dowry caused the death, unless they prove otherwise.",
+"kw": "presumption dowry death IEA 113B"
+},
+{
+"act": "BSA",
+"sec": "120",
+"title": "Presumption as to absence of consent in rape cases",
+"text": "In a prosecution for rape under specified clauses, where sexual intercourse is proved and the question is whether it was without the consent of the woman, and she states in court that she did not consent, the court shall presume that she did not consent.",
+"plain": "In certain rape trials, if the woman testifies she did not consent, the court presumes lack of consent.",
+"kw": "presumption consent rape IEA 114A"
+},
+{
+"act": "BSA",
+"sec": "124",
+"title": "Who may testify",
+"text": "All persons are competent to testify unless the court considers that they are prevented from understanding the questions or giving rational answers because of tender years, extreme old age, disease or similar cause. A child can be a witness if able to understand and answer rationally.",
+"plain": "Anyone, including a child, can be a witness if they can understand questions and answer sensibly.",
+"kw": "child witness competent witness IEA 118"
+},
+{
+"act": "ICA",
+"sec": "2(a)-(b)",
+"title": "Proposal and acceptance",
+"text": "When one person signifies to another their willingness to do or abstain from doing anything, with a view to obtaining the assent of that other, they make a proposal (offer). When the person to whom the proposal is made signifies assent, the proposal is accepted and becomes a promise.",
+"plain": "A contract starts with an offer; once the other side clearly accepts, it becomes a promise.",
+"kw": "offer acceptance proposal promise contract formation"
+},
+{
+"act": "ICA",
+"sec": "15",
+"title": "Coercion",
+"text": "Coercion is committing or threatening to commit any act forbidden by the Bharatiya Nyaya Sanhita, or unlawfully detaining or threatening to detain property, to the prejudice of any person, with the intention of causing any person to enter into an agreement.",
+"plain": "Forcing someone to sign by threats or illegal acts is coercion, which makes the contract voidable.",
+"kw": "coercion forced to sign threat contract"
+},
+{
+"act": "ICA",
+"sec": "16",
+"title": "Undue influence",
+"text": "A contract is induced by undue influence where the parties' relations are such that one is in a position to dominate the will of the other and uses that position to obtain an unfair advantage, such as a person in a fiduciary relationship or one dealing with someone whose mental capacity is affected by age, illness or distress.",
+"plain": "Using a position of power or trust to pressure someone into an unfair deal is undue influence.",
+"kw": "undue influence dominate will unfair contract"
+},
+{
+"act": "ICA",
+"sec": "17",
+"title": "Fraud",
+"text": "Fraud includes acts by a party with intent to deceive or induce the other to enter a contract: suggesting as fact what is untrue while not believing it, active concealment of a fact, a promise made without intention of performing it, or any other act fitted to deceive.",
+"plain": "Lying or hiding facts on purpose to get someone to sign is fraud.",
+"kw": "fraud deceit contract cheated agreement"
+},
+{
+"act": "ICA",
+"sec": "19",
+"title": "Voidability of agreements without free consent",
+"text": "When consent to an agreement is caused by coercion, fraud or misrepresentation, the agreement is a contract voidable at the option of the party whose consent was so caused. Section 19A applies the same to undue influence.",
+"plain": "If you signed because of force, fraud or misrepresentation, you can choose to cancel the contract.",
+"kw": "voidable contract cancel free consent"
+},
+{
+"act": "ICA",
+"sec": "25",
+"title": "Agreement without consideration is void, with exceptions",
+"text": "An agreement made without consideration is void unless it is in writing and registered and made on account of natural love and affection between near relatives, or is a promise to compensate a person who has already voluntarily done something for the promisor, or is a written promise to pay a time-barred debt.",
+"plain": "A promise with nothing in return usually isn't enforceable, with a few exceptions like a registered gift between close relatives.",
+"kw": "no consideration void gift promise time barred debt"
+},
+{
+"act": "ICA",
+"sec": "56",
+"title": "Impossibility and frustration",
+"text": "An agreement to do an act impossible in itself is void. A contract to do an act which, after it is made, becomes impossible or unlawful through an event the promisor could not prevent, becomes void when the act becomes impossible or unlawful.",
+"plain": "If something happens that makes a contract impossible to perform, the contract ends (frustration).",
+"kw": "frustration impossibility force majeure covid contract void"
+},
+{
+"act": "ICA",
+"sec": "124",
+"title": "Contract of indemnity",
+"text": "A contract by which one party promises to save the other from loss caused by the conduct of the promisor or any other person is a contract of indemnity.",
+"plain": "An indemnity is a promise to cover someone else's losses.",
+"kw": "indemnity contract loss cover"
+},
+{
+"act": "ICA",
+"sec": "126",
+"title": "Contract of guarantee",
+"text": "A contract of guarantee is a contract to perform the promise, or discharge the liability, of a third person in case of their default. The person who gives the guarantee is the surety, the person for whom it is given is the principal debtor, and the person to whom it is given is the creditor.",
+"plain": "A guarantee means promising to pay if the main borrower doesn't. The guarantor is called the surety.",
+"kw": "guarantee guarantor surety loan default"
+},
+{
+"act": "ICA",
+"sec": "182",
+"title": "Agent and principal",
+"text": "An agent is a person employed to do any act for another or to represent another in dealings with third persons. The person for whom the act is done, or who is so represented, is the principal.",
+"plain": "An agent acts on behalf of someone else, called the principal.",
+"kw": "agent principal agency"
+}
+]

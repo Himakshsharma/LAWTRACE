@@ -61,7 +61,7 @@ _DEADLINE = re.compile(r"\b(?:within|not later than|before|after|exceeding|up to
 _MONEY = re.compile(r"(?:₹|rs\.?|inr|rupees)\s?[\d,]+(?:\.\d+)?(?:\s?(?:lakh|crore))?|\b[\d,]+\s?(?:lakh|crore)?\s?rupees\b", re.I)
 
 
-def simplify(text: str, language: str = "English", use_model: bool = True) -> dict:
+def simplify(text: str, language: str = "English", use_model: bool = True, engine: llm.Engine | None = None) -> dict:
     terms = _terms_in(text)
     result = {
         "highlighted": highlight(text),
@@ -72,9 +72,10 @@ def simplify(text: str, language: str = "English", use_model: bool = True) -> di
         "model_rewrite": None, "error": None,
         "words_before": len(text.split()),
     }
-    if use_model and llm.available():
+    engine = engine or llm.resolve_engine()
+    if use_model and engine.available:
         try:
-            result["model_rewrite"] = llm.generate("You simplify Indian legal text faithfully.",
+            result["model_rewrite"] = llm.generate(engine, "You simplify Indian legal text faithfully.",
                                                    prompts.SIMPLIFY.format(text=text[:6000], language=language))
         except llm.LLMError as e:
             result["error"] = str(e)

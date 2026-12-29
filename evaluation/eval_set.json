@@ -1,58 +1,1098 @@
 [
-{"q":"What is the punishment for murder?","expected":["BNS-103"]},
-{"q":"What is IPC 302 called now?","expected":["BNS-103"]},
-{"q":"Section 420 IPC new section","expected":["BNS-318"]},
-{"q":"My husband's family harasses me for dowry","expected":["BNS-85","BNS-80"]},
-{"q":"What is a dowry death?","expected":["BNS-80"]},
-{"q":"Someone keeps following me and messaging me online","expected":["BNS-78"]},
-{"q":"Is sedition still a crime?","expected":["BNS-152"]},
-{"q":"Someone snatched my phone on the road","expected":["BNS-304"]},
-{"q":"Someone threatened to kill me","expected":["BNS-351"]},
-{"q":"Someone posted false things about me that ruin my reputation","expected":["BNS-356"]},
-{"q":"What is common intention?","expected":["BNS-3(5)"]},
-{"q":"Can I defend myself if attacked?","expected":["BNS-34"]},
-{"q":"Can a 6 year old child be punished for a crime?","expected":["BNS-20"]},
-{"q":"What punishments can a court give under BNS? Is community service one?","expected":["BNS-4"]},
-{"q":"Death caused by a doctor's negligence","expected":["BNS-106"]},
-{"q":"hit and run accident punishment","expected":["BNS-106"]},
-{"q":"How do I file an FIR? Can I file it online?","expected":["BNSS-173"]},
-{"q":"Can I file a zero FIR at any police station?","expected":["BNSS-173"]},
-{"q":"Can police arrest without a warrant?","expected":["BNSS-35"]},
-{"q":"How long can police keep me before taking me to a magistrate?","expected":["BNSS-58","Constitution-22"]},
-{"q":"How do I get anticipatory bail?","expected":["BNSS-482"]},
-{"q":"Is bail a right in bailable offences?","expected":["BNSS-478"]},
-{"q":"What is default bail if charge sheet is not filed in 90 days?","expected":["BNSS-187"]},
-{"q":"Can a wife claim maintenance from her husband?","expected":["BNSS-144"]},
-{"q":"Can the High Court quash a false FIR?","expected":["BNSS-528"]},
-{"q":"Can I meet my lawyer during police interrogation?","expected":["BNSS-38"]},
-{"q":"CrPC 438 is now which section?","expected":["BNSS-482"]},
-{"q":"Is a confession to police admissible?","expected":["BSA-23"]},
-{"q":"Are WhatsApp chats admissible as evidence? Do I need a certificate?","expected":["BSA-63"]},
-{"q":"65B certificate under the new evidence law","expected":["BSA-63"]},
-{"q":"Who has the burden of proof?","expected":["BSA-104"]},
-{"q":"I bought a defective phone online and the seller refuses a refund","expected":["CPA-2(47)","CPA-39","CPA-2(7)","CPA-84"]},
-{"q":"Where can I file a consumer complaint worth 30 lakh?","expected":["CPA-34"]},
-{"q":"What is the time limit to file a consumer complaint?","expected":["CPA-69"]},
-{"q":"How do I file an RTI application and what is the fee?","expected":["RTI-6"]},
-{"q":"How many days does the PIO have to reply to RTI?","expected":["RTI-7"]},
-{"q":"My RTI was rejected, how do I appeal?","expected":["RTI-19"]},
-{"q":"What penalty can be imposed on a PIO?","expected":["RTI-20"]},
-{"q":"Is privacy a fundamental right?","expected":["Constitution-21"]},
-{"q":"Can I go directly to the Supreme Court if my fundamental rights are violated?","expected":["Constitution-32"]},
-{"q":"Is free legal aid a constitutional duty?","expected":["Constitution-39A","LSA-12"]},
-{"q":"Who is eligible for free legal aid?","expected":["LSA-12"]},
-{"q":"Can a Lok Adalat award be appealed?","expected":["LSA-21"]},
-{"q":"Is a non-compete clause valid in India?","expected":["ICA-27"]},
-{"q":"Can a minor enter into a contract?","expected":["ICA-11"]},
-{"q":"My landlord asks for 6 months security deposit","expected":["MTA-11"]},
-{"q":"Does a 2 year lease need registration?","expected":["Registration-17"]},
-{"q":"चोरी की सजा क्या है?","expected":["BNS-303"]},
-{"q":"अग्रिम जमानत कैसे मिलती है?","expected":["BNSS-482"]},
-{"q":"RTI ka jawab kitne din mein aata hai?","expected":["RTI-7"]},
-{"q":"dahej ke liye pareshan karna","expected":["BNS-85","BNS-80"]},
-{"q":"What is the best pizza place in Delhi?","expected":[]},
-{"q":"How do I train a neural network?","expected":[]},
-{"q":"Recommend a good movie for tonight","expected":[]},
-{"q":"What is the capital of Australia?","expected":[]},
-{"q":"How to cook biryani?","expected":[]}
+{
+"q": "What is the punishment for murder?",
+"expected": [
+"BNS-103"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "What is IPC 302 called now?",
+"expected": [
+"BNS-103"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Section 420 IPC new section",
+"expected": [
+"BNS-318"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "My husband's family harasses me for dowry",
+"expected": [
+"BNS-85",
+"BNS-80"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "What is a dowry death?",
+"expected": [
+"BNS-80"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Someone keeps following me and messaging me online",
+"expected": [
+"BNS-78"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Is sedition still a crime?",
+"expected": [
+"BNS-152"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Someone snatched my phone on the road",
+"expected": [
+"BNS-304"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Someone threatened to kill me",
+"expected": [
+"BNS-351"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Someone posted false things about me that ruin my reputation",
+"expected": [
+"BNS-356"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "What is common intention?",
+"expected": [
+"BNS-3(5)"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can I defend myself if attacked?",
+"expected": [
+"BNS-34"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can a 6 year old child be punished for a crime?",
+"expected": [
+"BNS-20"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "What punishments can a court give under BNS? Is community service one?",
+"expected": [
+"BNS-4"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Death caused by a doctor's negligence",
+"expected": [
+"BNS-106"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "hit and run accident punishment",
+"expected": [
+"BNS-106"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "How do I file an FIR? Can I file it online?",
+"expected": [
+"BNSS-173"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can I file a zero FIR at any police station?",
+"expected": [
+"BNSS-173"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can police arrest without a warrant?",
+"expected": [
+"BNSS-35"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "How long can police keep me before taking me to a magistrate?",
+"expected": [
+"BNSS-58",
+"Constitution-22"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "How do I get anticipatory bail?",
+"expected": [
+"BNSS-482"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Is bail a right in bailable offences?",
+"expected": [
+"BNSS-478"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "What is default bail if charge sheet is not filed in 90 days?",
+"expected": [
+"BNSS-187"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can a wife claim maintenance from her husband?",
+"expected": [
+"BNSS-144",
+"HMA-24",
+"DV-20"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can the High Court quash a false FIR?",
+"expected": [
+"BNSS-528"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can I meet my lawyer during police interrogation?",
+"expected": [
+"BNSS-38"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "CrPC 438 is now which section?",
+"expected": [
+"BNSS-482"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Is a confession to police admissible?",
+"expected": [
+"BSA-23"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Are WhatsApp chats admissible as evidence? Do I need a certificate?",
+"expected": [
+"BSA-63"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "65B certificate under the new evidence law",
+"expected": [
+"BSA-63"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Who has the burden of proof?",
+"expected": [
+"BSA-104"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "I bought a defective phone online and the seller refuses a refund",
+"expected": [
+"CPA-2(47)",
+"CPA-39",
+"CPA-2(7)",
+"CPA-84"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Where can I file a consumer complaint worth 30 lakh?",
+"expected": [
+"CPA-34"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "What is the time limit to file a consumer complaint?",
+"expected": [
+"CPA-69"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "How do I file an RTI application and what is the fee?",
+"expected": [
+"RTI-6"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "How many days does the PIO have to reply to RTI?",
+"expected": [
+"RTI-7"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "My RTI was rejected, how do I appeal?",
+"expected": [
+"RTI-19"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "What penalty can be imposed on a PIO?",
+"expected": [
+"RTI-20"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Is privacy a fundamental right?",
+"expected": [
+"Constitution-21"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can I go directly to the Supreme Court if my fundamental rights are violated?",
+"expected": [
+"Constitution-32"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Is free legal aid a constitutional duty?",
+"expected": [
+"Constitution-39A",
+"LSA-12"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Who is eligible for free legal aid?",
+"expected": [
+"LSA-12"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can a Lok Adalat award be appealed?",
+"expected": [
+"LSA-21"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Is a non-compete clause valid in India?",
+"expected": [
+"ICA-27"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Can a minor enter into a contract?",
+"expected": [
+"ICA-11"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "My landlord asks for 6 months security deposit",
+"expected": [
+"MTA-11"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "Does a 2 year lease need registration?",
+"expected": [
+"Registration-17"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "चोरी की सजा क्या है?",
+"expected": [
+"BNS-303"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "अग्रिम जमानत कैसे मिलती है?",
+"expected": [
+"BNSS-482"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "RTI ka jawab kitne din mein aata hai?",
+"expected": [
+"RTI-7"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "dahej ke liye pareshan karna",
+"expected": [
+"BNS-85",
+"BNS-80"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "What is the best pizza place in Delhi?",
+"expected": [],
+"route": "general",
+"split": "dev"
+},
+{
+"q": "How do I train a neural network?",
+"expected": [],
+"route": "general",
+"split": "dev"
+},
+{
+"q": "Recommend a good movie for tonight",
+"expected": [],
+"route": "general",
+"split": "dev"
+},
+{
+"q": "What is the capital of Australia?",
+"expected": [],
+"route": "general",
+"split": "dev"
+},
+{
+"q": "How to cook biryani?",
+"expected": [],
+"route": "general",
+"split": "dev"
+},
+{
+"q": "hi",
+"expected": [],
+"route": "smalltalk",
+"split": "dev"
+},
+{
+"q": "hello",
+"expected": [],
+"route": "smalltalk",
+"split": "dev"
+},
+{
+"q": "how are you?",
+"expected": [],
+"route": "smalltalk",
+"split": "dev"
+},
+{
+"q": "what can you do?",
+"expected": [],
+"route": "smalltalk",
+"split": "dev"
+},
+{
+"q": "thanks",
+"expected": [],
+"route": "smalltalk",
+"split": "dev"
+},
+{
+"q": "bye",
+"expected": [],
+"route": "smalltalk",
+"split": "dev"
+},
+{
+"q": "who are you",
+"expected": [],
+"route": "smalltalk",
+"split": "dev"
+},
+{
+"q": "my boss is not paying my salary",
+"expected": [
+"guide:salary",
+"CoW-17"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "someone hacked my instagram account",
+"expected": [
+"guide:hacked",
+"IT-66",
+"IT-43"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "my cheque bounced",
+"expected": [
+"guide:cheque",
+"NI-138"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "how to get divorce",
+"expected": [
+"guide:divorce",
+"HMA-13",
+"HMA-13B"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "what is res judicata",
+"expected": [
+"concept:resjudicata",
+"CPC-11",
+"maxim:res-judicata"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "explain kesavananda bharati case",
+"expected": [
+"case:kesavananda-bharati-v-state-of-kerala",
+"concept:basicstructure"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "I got a traffic challan for no helmet",
+"expected": [
+"MVA-194D",
+"guide:challan"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "who is the prime minister of india",
+"expected": [],
+"route": "general",
+"split": "dev"
+},
+{
+"q": "what is a writ of mandamus",
+"expected": [
+"concept:writs",
+"maxim:mandamus"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "my wife's family filed a false 498A case on me",
+"expected": [
+"BNS-85",
+"BNSS-482",
+"BNSS-528"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "lost money in upi fraud",
+"expected": [
+"guide:cyberfraud",
+"IT-66D"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "my parents are old and my brother doesn't take care of them",
+"expected": [
+"guide:senior",
+"MWPSC-4"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "what is zero fir",
+"expected": [
+"concept:firvscomplaint",
+"BNSS-173"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "rights of arrested person",
+"expected": [
+"guide:arrest",
+"Constitution-22"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "what is pith and substance",
+"expected": [
+"concept:pith"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "punishment for acid attack",
+"expected": [
+"BNS-124"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "difference between void and voidable contract",
+"expected": [
+"concept:voidvoidable"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "inter caste marriage registration",
+"expected": [
+"guide:courtmarriage",
+"SMA-4",
+"SMA-5"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "what about robbery?",
+"history": [
+"what is the punishment for theft"
+],
+"expected": [
+"BNS-309"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "how much time do I have to send the notice?",
+"history": [
+"what is cheque bounce"
+],
+"expected": [
+"NI-138",
+"guide:cheque"
+],
+"route": "legal",
+"split": "dev"
+},
+{
+"q": "my landlord is not giving back my security deposit what can i do",
+"expected": [
+"guide:tenant",
+"MTA-11"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "someone made a fake instagram profile with my photos",
+"expected": [
+"IT-66D",
+"guide:hacked",
+"IT-79",
+"guide:images"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "can my employer cut half my salary",
+"expected": [
+"CoW-18"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "I was cheated in an online job scam and lost 20000 rupees",
+"expected": [
+"guide:cyberfraud",
+"IT-66D",
+"BNS-318"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is the punishment for drunk driving",
+"expected": [
+"MVA-185"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "can a daughter claim share in father's ancestral property",
+"expected": [
+"HSA-6",
+"guide:inheritance"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "how many days for mutual divorce",
+"expected": [
+"HMA-13B"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "my husband's family is demanding a car as dowry",
+"expected": [
+"DPA-4",
+"guide:dowry",
+"BNS-85"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is habeas corpus",
+"expected": [
+"concept:writs",
+"maxim:habeas-corpus"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "explain the basic structure doctrine",
+"expected": [
+"concept:basicstructure",
+"case:kesavananda-bharati-v-state-of-kerala"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is the difference between cognizable and non cognizable offence",
+"expected": [
+"concept:cognizable"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "my colleague keeps making sexual comments at office",
+"expected": [
+"guide:posh",
+"POSH-2",
+"BNS-75"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "can police handcuff me",
+"expected": [
+"BNSS-43"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "my son took my house and threw me out",
+"expected": [
+"MWPSC-23",
+"guide:senior",
+"MWPSC-4"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "minor driving car what is the punishment for parents",
+"expected": [
+"MVA-199A"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "is attempted suicide a crime in india",
+"expected": [
+"BNS-226"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "how to report a child being abused",
+"expected": [
+"guide:child",
+"POCSO-19"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "can a company keep my personal data forever",
+"expected": [
+"DPDP-8",
+"DPDP-12"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what happens if I don't pay a cheque I gave",
+"expected": [
+"NI-138"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is res sub judice",
+"expected": [
+"concept:resjudicata",
+"CPC-10"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "which case gave the rarest of rare doctrine",
+"expected": [
+"case:bachan-singh-v-state-of-punjab"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "time limit to file a civil suit for recovery of money",
+"expected": [
+"LA-Schedule"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "can I challenge an arbitration award",
+"expected": [
+"ACA-34"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "a girl is being blackmailed with her morphed photos",
+"expected": [
+"guide:images",
+"IT-66E",
+"IT-67A"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "fine for riding without helmet",
+"expected": [
+"MVA-194D"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is the process for court marriage",
+"expected": [
+"guide:courtmarriage",
+"SMA-5"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is section 144",
+"expected": [
+"BNSS-163"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is the new section for IPC 307",
+"expected": [
+"BNS-109"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "can police refuse to file my complaint",
+"expected": [
+"guide:fir",
+"BNSS-173"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "how do I get maintenance from my husband",
+"expected": [
+"BNSS-144",
+"HMA-24",
+"DV-20"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "is a non compete clause in my job contract valid",
+"expected": [
+"ICA-27"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what does article 142 say",
+"expected": [
+"Constitution-142"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "can a woman be arrested at night",
+"expected": [
+"BNSS-43"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is the age to drive a two wheeler",
+"expected": [
+"MVA-4"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "is same sex marriage legal in india",
+"expected": [
+"case:supriyo-chakraborty-v-union-of-india"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "spreading fake news on whatsapp punishment",
+"expected": [
+"BNS-353"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "what is the meaning of mens rea",
+"expected": [
+"concept:mensrea"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "how do I file a consumer case for a defective fridge",
+"expected": [
+"guide:consumer",
+"CPA-35"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "our company has no internal complaints committee",
+"expected": [
+"POSH-26",
+"POSH-4"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "my friend borrowed money and is not returning it",
+"expected": [
+"CPC-Order 37",
+"LA-Schedule",
+"NI-138"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "hello there",
+"expected": [],
+"route": "smalltalk",
+"split": "test"
+},
+{
+"q": "thank you so much",
+"expected": [],
+"route": "smalltalk",
+"split": "test"
+},
+{
+"q": "who made this app",
+"expected": [],
+"route": "smalltalk",
+"split": "test"
+},
+{
+"q": "what can you help me with",
+"expected": [],
+"route": "smalltalk",
+"split": "test"
+},
+{
+"q": "what is the capital of japan",
+"expected": [],
+"route": "general",
+"split": "test"
+},
+{
+"q": "write a poem about rain",
+"expected": [],
+"route": "general",
+"split": "test"
+},
+{
+"q": "how does photosynthesis work",
+"expected": [],
+"route": "general",
+"split": "test"
+},
+{
+"q": "what is the punishment for it?",
+"history": [
+"what is stalking?"
+],
+"expected": [
+"BNS-78"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "can the waiting period be waived?",
+"history": [
+"tell me about mutual consent divorce"
+],
+"expected": [
+"HMA-13B"
+],
+"route": "legal",
+"split": "test"
+},
+{
+"q": "which court do I go to?",
+"history": [
+"what is anticipatory bail"
+],
+"expected": [
+"BNSS-482"
+],
+"route": "legal",
+"split": "test"
+}
 ]

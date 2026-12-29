@@ -1,33 +1,476 @@
 {
-  "n": 56,
-  "answerable": 51,
-  "off_topic": 5,
-  "hit@1": 0.9607843137254902,
-  "hit@5": 1.0,
-  "mrr": 0.9803921568627451,
-  "refusal_accuracy": 1.0,
-  "misses": [
-    {
-      "q": "Where can I file a consumer complaint worth 30 lakh?",
-      "expected": [
-        "CPA-34"
-      ],
-      "got": [
-        "CPA-35",
-        "CPA-34",
-        "CPA-38"
+  "generated": "2026-12-30",
+  "corpus": {
+    "section": 314,
+    "guide": 24,
+    "concept": 33,
+    "case": 38,
+    "maxim": 30,
+    "term": 93,
+    "acts": 29,
+    "conversions": 103
+  },
+  "retrievers": [
+    "BM25",
+    "TF-IDF",
+    "LSA"
+  ],
+  "dev": {
+    "answer": {
+      "n": 70,
+      "hit@1": 0.8857142857142857,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.9404761904761904,
+      "ms_per_query": 9.3,
+      "hit@1_ci": [
+        0.814,
+        0.957
       ]
     },
-    {
-      "q": "Who is eligible for free legal aid?",
-      "expected": [
-        "LSA-12"
-      ],
-      "got": [
-        "Constitution-39A",
-        "LSA-12",
-        "Constitution-21A"
+    "misses": [
+      {
+        "q": "What is a dowry death?",
+        "expected": [
+          "BNS-80"
+        ],
+        "got": [
+          "BSA-118",
+          "BNS-80",
+          "DPA-3"
+        ]
+      },
+      {
+        "q": "Someone keeps following me and messaging me online",
+        "expected": [
+          "BNS-78"
+        ],
+        "got": [
+          "guide:cyberfraud",
+          "guide:defamation",
+          "BNS-78"
+        ]
+      },
+      {
+        "q": "Can a 6 year old child be punished for a crime?",
+        "expected": [
+          "BNS-20"
+        ],
+        "got": [
+          "JJ-15",
+          "BNS-20",
+          "MWPSC-24"
+        ]
+      },
+      {
+        "q": "hit and run accident punishment",
+        "expected": [
+          "BNS-106"
+        ],
+        "got": [
+          "MVA-161",
+          "BNS-106",
+          "guide:accident"
+        ]
+      },
+      {
+        "q": "What is default bail if charge sheet is not filed in 90 days?",
+        "expected": [
+          "BNSS-187"
+        ],
+        "got": [
+          "term:charge-sheet",
+          "concept:bailtypes",
+          "BNSS-187"
+        ]
+      },
+      {
+        "q": "Who is eligible for free legal aid?",
+        "expected": [
+          "LSA-12"
+        ],
+        "got": [
+          "Constitution-39A",
+          "LSA-12",
+          "guide:legalaid"
+        ]
+      },
+      {
+        "q": "अग्रिम जमानत कैसे मिलती है?",
+        "expected": [
+          "BNSS-482"
+        ],
+        "got": [
+          "term:anticipatory-bail",
+          "guide:bail",
+          "SCST-18"
+        ]
+      },
+      {
+        "q": "rights of arrested person",
+        "expected": [
+          "guide:arrest",
+          "Constitution-22"
+        ],
+        "got": [
+          "BNSS-38",
+          "guide:arrest",
+          "BNSS-47"
+        ]
+      }
+    ],
+    "strict": {
+      "n": 70,
+      "hit@1": 0.7285714285714285,
+      "hit@3": 0.9428571428571428,
+      "hit@5": 0.9714285714285714,
+      "mrr": 0.8309523809523808,
+      "ms_per_query": 9.1,
+      "hit@1_ci": [
+        0.614,
+        0.829
       ]
     }
-  ]
+  },
+  "test": {
+    "answer": {
+      "n": 43,
+      "hit@1": 0.8604651162790697,
+      "hit@3": 0.9767441860465116,
+      "hit@5": 1.0,
+      "mrr": 0.9166666666666666,
+      "ms_per_query": 9.2,
+      "hit@1_ci": [
+        0.744,
+        0.953
+      ]
+    },
+    "misses": [
+      {
+        "q": "my son took my house and threw me out",
+        "expected": [
+          "MWPSC-23",
+          "guide:senior",
+          "MWPSC-4"
+        ],
+        "got": [
+          "BNS-329",
+          "guide:senior",
+          "DV-17"
+        ]
+      },
+      {
+        "q": "what is res sub judice",
+        "expected": [
+          "concept:resjudicata",
+          "CPC-10"
+        ],
+        "got": [
+          "term:sub-judice",
+          "concept:resjudicata",
+          "CPC-10"
+        ]
+      },
+      {
+        "q": "time limit to file a civil suit for recovery of money",
+        "expected": [
+          "LA-Schedule"
+        ],
+        "got": [
+          "CPC-20",
+          "CPC-Order 37",
+          "LA-3"
+        ]
+      },
+      {
+        "q": "can I challenge an arbitration award",
+        "expected": [
+          "ACA-34"
+        ],
+        "got": [
+          "ACA-36",
+          "term:arbitration",
+          "ACA-34"
+        ]
+      },
+      {
+        "q": "what is the process for court marriage",
+        "expected": [
+          "guide:courtmarriage",
+          "SMA-5"
+        ],
+        "got": [
+          "SMA-4",
+          "SMA-5",
+          "BNSS-528"
+        ]
+      },
+      {
+        "q": "which court do I go to?",
+        "expected": [
+          "BNSS-482"
+        ],
+        "got": [
+          "term:anticipatory-bail",
+          "SCST-18",
+          "BNSS-482"
+        ]
+      }
+    ],
+    "strict": {
+      "n": 43,
+      "hit@1": 0.7906976744186046,
+      "hit@3": 0.9534883720930233,
+      "hit@5": 0.9767441860465116,
+      "mrr": 0.8662790697674418,
+      "ms_per_query": 9.4,
+      "hit@1_ci": [
+        0.674,
+        0.907
+      ]
+    }
+  },
+  "routing": {
+    "dev": {
+      "accuracy": 1.0,
+      "n": 83,
+      "by_route": {
+        "legal": {
+          "correct": 70,
+          "n": 70
+        },
+        "general": {
+          "correct": 6,
+          "n": 6
+        },
+        "smalltalk": {
+          "correct": 7,
+          "n": 7
+        }
+      },
+      "errors": []
+    },
+    "test": {
+      "accuracy": 0.98,
+      "n": 50,
+      "by_route": {
+        "legal": {
+          "correct": 42,
+          "n": 43
+        },
+        "smalltalk": {
+          "correct": 4,
+          "n": 4
+        },
+        "general": {
+          "correct": 3,
+          "n": 3
+        }
+      },
+      "errors": [
+        {
+          "q": "what is the meaning of mens rea",
+          "expected": "legal",
+          "got": "general"
+        }
+      ]
+    }
+  },
+  "ablation": [
+    {
+      "name": "BM25 only",
+      "dev": {
+        "n": 70,
+        "hit@1": 0.8428571428571429,
+        "hit@3": 0.9714285714285714,
+        "hit@5": 1.0,
+        "mrr": 0.9142857142857143,
+        "ms_per_query": 0.4,
+        "hit@1_ci": [
+          0.757,
+          0.929
+        ]
+      },
+      "test": {
+        "n": 43,
+        "hit@1": 0.8604651162790697,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9224806201550388,
+        "ms_per_query": 0.5,
+        "hit@1_ci": [
+          0.744,
+          0.953
+        ]
+      }
+    },
+    {
+      "name": "TF-IDF only",
+      "dev": {
+        "n": 70,
+        "hit@1": 0.8428571428571429,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.919047619047619,
+        "ms_per_query": 2.1,
+        "hit@1_ci": [
+          0.743,
+          0.929
+        ]
+      },
+      "test": {
+        "n": 43,
+        "hit@1": 0.8372093023255814,
+        "hit@3": 0.9534883720930233,
+        "hit@5": 0.9767441860465116,
+        "mrr": 0.9011627906976745,
+        "ms_per_query": 2.1,
+        "hit@1_ci": [
+          0.721,
+          0.953
+        ]
+      }
+    },
+    {
+      "name": "LSA only",
+      "dev": {
+        "n": 70,
+        "hit@1": 0.9142857142857143,
+        "hit@3": 0.9714285714285714,
+        "hit@5": 0.9714285714285714,
+        "mrr": 0.9428571428571428,
+        "ms_per_query": 5.1,
+        "hit@1_ci": [
+          0.843,
+          0.971
+        ]
+      },
+      "test": {
+        "n": 43,
+        "hit@1": 0.813953488372093,
+        "hit@3": 0.9767441860465116,
+        "hit@5": 0.9767441860465116,
+        "mrr": 0.8914728682170543,
+        "ms_per_query": 4.8,
+        "hit@1_ci": [
+          0.698,
+          0.93
+        ]
+      }
+    },
+    {
+      "name": "BM25 + TF-IDF (v1)",
+      "dev": {
+        "n": 70,
+        "hit@1": 0.8285714285714286,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9095238095238095,
+        "ms_per_query": 2.6,
+        "hit@1_ci": [
+          0.743,
+          0.914
+        ]
+      },
+      "test": {
+        "n": 43,
+        "hit@1": 0.8372093023255814,
+        "hit@3": 0.9767441860465116,
+        "hit@5": 1.0,
+        "mrr": 0.9011627906976746,
+        "ms_per_query": 2.7,
+        "hit@1_ci": [
+          0.721,
+          0.93
+        ]
+      }
+    },
+    {
+      "name": "Hybrid + LSA",
+      "dev": {
+        "n": 70,
+        "hit@1": 0.8571428571428571,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9238095238095239,
+        "ms_per_query": 8.2,
+        "hit@1_ci": [
+          0.771,
+          0.929
+        ]
+      },
+      "test": {
+        "n": 43,
+        "hit@1": 0.813953488372093,
+        "hit@3": 0.9767441860465116,
+        "hit@5": 1.0,
+        "mrr": 0.8895348837209304,
+        "ms_per_query": 12.1,
+        "hit@1_ci": [
+          0.698,
+          0.93
+        ]
+      }
+    },
+    {
+      "name": "+ query expansion",
+      "dev": {
+        "n": 70,
+        "hit@1": 0.8571428571428571,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9238095238095239,
+        "ms_per_query": 15.0,
+        "hit@1_ci": [
+          0.771,
+          0.929
+        ]
+      },
+      "test": {
+        "n": 43,
+        "hit@1": 0.8372093023255814,
+        "hit@3": 0.9767441860465116,
+        "hit@5": 1.0,
+        "mrr": 0.9,
+        "ms_per_query": 14.9,
+        "hit@1_ci": [
+          0.721,
+          0.93
+        ]
+      }
+    },
+    {
+      "name": "LAWTRACE v2 (full)",
+      "dev": {
+        "n": 70,
+        "hit@1": 0.8857142857142857,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9404761904761904,
+        "ms_per_query": 15.4,
+        "hit@1_ci": [
+          0.814,
+          0.957
+        ]
+      },
+      "test": {
+        "n": 43,
+        "hit@1": 0.8604651162790697,
+        "hit@3": 0.9767441860465116,
+        "hit@5": 1.0,
+        "mrr": 0.9166666666666666,
+        "ms_per_query": 15.4,
+        "hit@1_ci": [
+          0.744,
+          0.953
+        ]
+      }
+    }
+  ],
+  "notes": "The test split was written before the v2 engine was built and was not used for tuning; fusion weights were chosen by grid search on the dev split. Answer-level metrics credit a retrieved guide, concept or case that cites the expected provision. With about 45 test questions, one question moves Hit@1 by about 2 points, so configurations within the confidence interval are statistically tied.",
+  "n": 43,
+  "hit@1": 0.8604651162790697,
+  "hit@5": 1.0,
+  "mrr": 0.9166666666666666,
+  "refusal_accuracy": 0.98
 }

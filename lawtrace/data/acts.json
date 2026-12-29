@@ -1,12 +1,292 @@
 [
-  {"short": "Constitution", "name": "Constitution of India", "year": 1950, "unit": "Article", "colour": "#D9A93A", "url": "https://legislative.gov.in/constitution-of-india/", "about": "The supreme law of India. Fundamental Rights (Part III), Directive Principles (Part IV), Fundamental Duties (Part IVA) and the structure of the courts."},
-  {"short": "BNS", "name": "Bharatiya Nyaya Sanhita", "year": 2023, "unit": "Section", "colour": "#C9603F", "url": "https://www.indiacode.nic.in/handle/123456789/20062", "about": "India's main criminal code since 1 July 2024. It replaced the Indian Penal Code, 1860 and defines offences and their punishments."},
-  {"short": "BNSS", "name": "Bharatiya Nagarik Suraksha Sanhita", "year": 2023, "unit": "Section", "colour": "#5E8BC4", "url": "https://www.indiacode.nic.in/handle/123456789/20099", "about": "Criminal procedure since 1 July 2024: FIR, arrest, investigation, bail and trial. It replaced the Code of Criminal Procedure, 1973."},
-  {"short": "BSA", "name": "Bharatiya Sakshya Adhiniyam", "year": 2023, "unit": "Section", "colour": "#7FA36B", "url": "https://www.indiacode.nic.in/handle/123456789/20063", "about": "Law of evidence since 1 July 2024, including electronic records. It replaced the Indian Evidence Act, 1872."},
-  {"short": "CPA", "name": "Consumer Protection Act", "year": 2019, "unit": "Section", "colour": "#B98ACF", "url": "https://www.indiacode.nic.in/handle/123456789/15256", "about": "Consumer rights, unfair trade practices, product liability and the three-tier Consumer Commissions."},
-  {"short": "RTI", "name": "Right to Information Act", "year": 2005, "unit": "Section", "colour": "#4FB0A5", "url": "https://www.indiacode.nic.in/handle/123456789/2065", "about": "Lets any citizen ask a public authority for information, with fixed timelines, appeals and penalties."},
-  {"short": "ICA", "name": "Indian Contract Act", "year": 1872, "unit": "Section", "colour": "#D07A9B", "url": "https://www.indiacode.nic.in/handle/123456789/2187", "about": "General principles of contracts: offer, acceptance, consideration, void agreements and compensation for breach."},
-  {"short": "LSA", "name": "Legal Services Authorities Act", "year": 1987, "unit": "Section", "colour": "#A3A35A", "url": "https://www.indiacode.nic.in/handle/123456789/1925", "about": "Free legal aid through NALSA, State and District Legal Services Authorities, and Lok Adalats."},
-  {"short": "Registration", "name": "Registration Act", "year": 1908, "unit": "Section", "colour": "#8E9AAF", "url": "https://www.indiacode.nic.in/handle/123456789/2190", "about": "Which documents, such as leases and property transfers, must be registered."},
-  {"short": "MTA", "name": "Model Tenancy Act", "year": 2021, "unit": "Section", "colour": "#C2A878", "url": "https://mohua.gov.in/upload/whatsnew/60c1a0fbe7f9fMTA.pdf", "about": "A model law issued by the Union Government for States to adopt. It binds only where a State has enacted it; most rent disputes still follow the State's own rent control law."}
+ {
+  "short": "Constitution",
+  "name": "Constitution of India",
+  "year": 1950,
+  "unit": "Article",
+  "colour": "#D9A93A",
+  "url": "https://legislative.gov.in/constitution-of-india/",
+  "about": "The supreme law of India. Fundamental Rights (Part III), Directive Principles (Part IV), Fundamental Duties (Part IVA) and the structure of the courts.",
+  "category": "Constitutional"
+ },
+ {
+  "short": "BNS",
+  "name": "Bharatiya Nyaya Sanhita",
+  "year": 2023,
+  "unit": "Section",
+  "colour": "#C9603F",
+  "url": "https://www.indiacode.nic.in/handle/123456789/20062",
+  "about": "India's main criminal code since 1 July 2024. It replaced the Indian Penal Code, 1860 and defines offences and their punishments.",
+  "category": "Criminal"
+ },
+ {
+  "short": "BNSS",
+  "name": "Bharatiya Nagarik Suraksha Sanhita",
+  "year": 2023,
+  "unit": "Section",
+  "colour": "#5E8BC4",
+  "url": "https://www.indiacode.nic.in/handle/123456789/20099",
+  "about": "Criminal procedure since 1 July 2024: FIR, arrest, investigation, bail and trial. It replaced the Code of Criminal Procedure, 1973.",
+  "category": "Criminal procedure"
+ },
+ {
+  "short": "BSA",
+  "name": "Bharatiya Sakshya Adhiniyam",
+  "year": 2023,
+  "unit": "Section",
+  "colour": "#7FA36B",
+  "url": "https://www.indiacode.nic.in/handle/123456789/20063",
+  "about": "Law of evidence since 1 July 2024, including electronic records. It replaced the Indian Evidence Act, 1872.",
+  "category": "Evidence"
+ },
+ {
+  "short": "CPA",
+  "name": "Consumer Protection Act",
+  "year": 2019,
+  "unit": "Section",
+  "colour": "#B98ACF",
+  "url": "https://www.indiacode.nic.in/handle/123456789/15256",
+  "about": "Consumer rights, unfair trade practices, product liability and the three-tier Consumer Commissions.",
+  "category": "Consumer & citizen rights"
+ },
+ {
+  "short": "RTI",
+  "name": "Right to Information Act",
+  "year": 2005,
+  "unit": "Section",
+  "colour": "#4FB0A5",
+  "url": "https://www.indiacode.nic.in/handle/123456789/2065",
+  "about": "Lets any citizen ask a public authority for information, with fixed timelines, appeals and penalties.",
+  "category": "Consumer & citizen rights"
+ },
+ {
+  "short": "ICA",
+  "name": "Indian Contract Act",
+  "year": 1872,
+  "unit": "Section",
+  "colour": "#D07A9B",
+  "url": "https://www.indiacode.nic.in/handle/123456789/2187",
+  "about": "General principles of contracts: offer, acceptance, consideration, void agreements and compensation for breach.",
+  "category": "Contract & property"
+ },
+ {
+  "short": "LSA",
+  "name": "Legal Services Authorities Act",
+  "year": 1987,
+  "unit": "Section",
+  "colour": "#A3A35A",
+  "url": "https://www.indiacode.nic.in/handle/123456789/1925",
+  "about": "Free legal aid through NALSA, State and District Legal Services Authorities, and Lok Adalats.",
+  "category": "Consumer & citizen rights"
+ },
+ {
+  "short": "Registration",
+  "name": "Registration Act",
+  "year": 1908,
+  "unit": "Section",
+  "colour": "#8E9AAF",
+  "url": "https://www.indiacode.nic.in/handle/123456789/2190",
+  "about": "Which documents, such as leases and property transfers, must be registered.",
+  "category": "Contract & property"
+ },
+ {
+  "short": "MTA",
+  "name": "Model Tenancy Act",
+  "year": 2021,
+  "unit": "Section",
+  "colour": "#C2A878",
+  "url": "https://mohua.gov.in/upload/whatsnew/60c1a0fbe7f9fMTA.pdf",
+  "about": "A model law issued by the Union Government for States to adopt. It binds only where a State has enacted it; most rent disputes still follow the State's own rent control law.",
+  "category": "Contract & property"
+ },
+ {
+  "short": "IT",
+  "name": "Information Technology Act",
+  "year": 2000,
+  "unit": "Section",
+  "colour": "#4FB0A5",
+  "category": "Cyber & data",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Information+Technology+Act",
+  "about": "Cyber crimes (hacking, identity theft, online cheating, privacy violations, obscene content) and the duties of online platforms."
+ },
+ {
+  "short": "DPDP",
+  "name": "Digital Personal Data Protection Act",
+  "year": 2023,
+  "unit": "Section",
+  "colour": "#4FB0A5",
+  "category": "Cyber & data",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Digital+Personal+Data+Protection+Act",
+  "about": "India's personal data law. Its institutions began on 13 November 2025 with the DPDP Rules, 2025; most duties on companies apply from 13 May 2027."
+ },
+ {
+  "short": "NI",
+  "name": "Negotiable Instruments Act",
+  "year": 1881,
+  "unit": "Section",
+  "colour": "#D07A9B",
+  "category": "Contract & property",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Negotiable+Instruments+Act",
+  "about": "Cheques, promissory notes and bills of exchange, including the criminal offence of cheque bounce (Section 138)."
+ },
+ {
+  "short": "TPA",
+  "name": "Transfer of Property Act",
+  "year": 1882,
+  "unit": "Section",
+  "colour": "#D07A9B",
+  "category": "Contract & property",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Transfer+of+Property+Act",
+  "about": "Sale, lease, gift and mortgage of property, including notice periods for leases."
+ },
+ {
+  "short": "HMA",
+  "name": "Hindu Marriage Act",
+  "year": 1955,
+  "unit": "Section",
+  "colour": "#E08E5B",
+  "category": "Family",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Hindu+Marriage+Act",
+  "about": "Marriage, divorce, maintenance and custody for Hindus, Buddhists, Jains and Sikhs."
+ },
+ {
+  "short": "SMA",
+  "name": "Special Marriage Act",
+  "year": 1954,
+  "unit": "Section",
+  "colour": "#E08E5B",
+  "category": "Family",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Special+Marriage+Act",
+  "about": "Civil (court) marriage for any two people, irrespective of religion."
+ },
+ {
+  "short": "HSA",
+  "name": "Hindu Succession Act",
+  "year": 1956,
+  "unit": "Section",
+  "colour": "#E08E5B",
+  "category": "Family",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Hindu+Succession+Act",
+  "about": "Inheritance for Hindus, including equal coparcenary rights for daughters since 2005."
+ },
+ {
+  "short": "DV",
+  "name": "Protection of Women from Domestic Violence Act",
+  "year": 2005,
+  "unit": "Section",
+  "colour": "#E08E5B",
+  "category": "Family",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Protection+of+Women+from+Domestic+Violence+Act",
+  "about": "Civil remedies for women facing violence at home: protection, residence, money and custody orders."
+ },
+ {
+  "short": "MWPSC",
+  "name": "Maintenance and Welfare of Parents and Senior Citizens Act",
+  "year": 2007,
+  "unit": "Section",
+  "colour": "#E08E5B",
+  "category": "Family",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Maintenance+and+Welfare+of+Parents+and+Senior+Citizens+Act",
+  "about": "Maintenance from children for parents and senior citizens, and protection of property they transfer."
+ },
+ {
+  "short": "DPA",
+  "name": "Dowry Prohibition Act",
+  "year": 1961,
+  "unit": "Section",
+  "colour": "#C9603F",
+  "category": "Criminal",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Dowry+Prohibition+Act",
+  "about": "Makes giving, taking and demanding dowry an offence."
+ },
+ {
+  "short": "POCSO",
+  "name": "Protection of Children from Sexual Offences Act",
+  "year": 2012,
+  "unit": "Section",
+  "colour": "#C9603F",
+  "category": "Criminal",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Protection+of+Children+from+Sexual+Offences+Act",
+  "about": "Child-friendly law against sexual offences on anyone under 18, with mandatory reporting and special courts."
+ },
+ {
+  "short": "SCST",
+  "name": "Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act",
+  "year": 1989,
+  "unit": "Section",
+  "colour": "#C9603F",
+  "category": "Criminal",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Scheduled+Castes+and+Scheduled+Tribes+(Prevention+of+Atrocities)+Act",
+  "about": "Punishes atrocities against members of Scheduled Castes and Scheduled Tribes, with special courts."
+ },
+ {
+  "short": "JJ",
+  "name": "Juvenile Justice (Care and Protection of Children) Act",
+  "year": 2015,
+  "unit": "Section",
+  "colour": "#C9603F",
+  "category": "Criminal",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Juvenile+Justice+(Care+and+Protection+of+Children)+Act",
+  "about": "How the law treats children in conflict with the law and children in need of care."
+ },
+ {
+  "short": "POSH",
+  "name": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act",
+  "year": 2013,
+  "unit": "Section",
+  "colour": "#A3A35A",
+  "category": "Work",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Sexual+Harassment+of+Women+at+Workplace+(Prevention,+Prohibition+and+Redressal)+Act",
+  "about": "Every workplace with 10 or more employees must have an Internal Committee to hear sexual harassment complaints."
+ },
+ {
+  "short": "CoW",
+  "name": "Code on Wages",
+  "year": 2019,
+  "unit": "Section",
+  "colour": "#A3A35A",
+  "category": "Work",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Code+on+Wages",
+  "about": "Minimum wages, timely payment, deductions, bonus and equal pay. In force from 21 November 2025; some rules are still being notified."
+ },
+ {
+  "short": "MVA",
+  "name": "Motor Vehicles Act",
+  "year": 1988,
+  "unit": "Section",
+  "colour": "#8E9AAF",
+  "category": "Transport",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Motor+Vehicles+Act",
+  "about": "Driving licences, traffic offences and fines (as amended in 2019), insurance and accident compensation."
+ },
+ {
+  "short": "CPC",
+  "name": "Code of Civil Procedure",
+  "year": 1908,
+  "unit": "Section",
+  "colour": "#5E8BC4",
+  "category": "Civil procedure",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Code+of+Civil+Procedure",
+  "about": "How civil suits are filed, tried and appealed: jurisdiction, injunctions, res judicata and more."
+ },
+ {
+  "short": "LA",
+  "name": "Limitation Act",
+  "year": 1963,
+  "unit": "Section",
+  "colour": "#5E8BC4",
+  "category": "Civil procedure",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Limitation+Act",
+  "about": "Time limits for filing suits, appeals and applications."
+ },
+ {
+  "short": "ACA",
+  "name": "Arbitration and Conciliation Act",
+  "year": 1996,
+  "unit": "Section",
+  "colour": "#5E8BC4",
+  "category": "Civil procedure",
+  "url": "https://www.indiacode.nic.in/simple-search?query=Arbitration+and+Conciliation+Act",
+  "about": "Private dispute resolution through arbitration, and when courts can step in."
+ }
 ]

@@ -1,116 +1,195 @@
-"""Question → grounded answer with citations and a retrieval trace."""
+"""Question → answer. The single entry point the app, the evaluation and the tests use.
+
+    turn = respond(question, history, engine=..., stream=True)
+    # turn.stream yields text (AI engine) or turn.text is ready (offline / instant routes)
+"""
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
+from dataclasses import dataclass, field
 
-from .. import knowledge
+from .. import conversation, knowledge
+from ..config import get_settings
 from ..lang import LANG_NAMES
-from ..retrieval import trace_retrieve
-from . import llm, prompts
+from ..retrieval import get_index, search
+from . import composer, llm, prompts, web
 
-NOT_FOUND = ("I couldn't find this in the available laws. For advice on your situation, consult a lawyer "
-             "or get free legal aid from NALSA / your District Legal Services Authority (helpline **15100**).")
-
-_CITE = re.compile(r"\[([^\[\],]+),\s*(Section|Article)\s+([^\]]+)\]")
+NOT_FOUND = composer.no_match(False)
+_CITE = re.compile(r"\[([^\[\],:]+),\s*(Section|Article|Order|Schedule)\s*([^\]]*)\]")
 
 
-def _ctx_label(c: dict) -> str:
-    return f"[{c['act']}, {'Article' if c.get('unit') == 'Article' else 'Section'} {c['section']}]"
-
-
-def related_cases(c: dict) -> list[dict]:
-    out = []
-    old = [r for r in knowledge.conversions() if r["new"] == c["act"] and r["new_sec"].split("(")[0] == c["section"].split("(")[0]]
-    old_refs = {f"Section {s}" for r in old for s in re.split(r"[/,]", r["old_sec"])}
-    for case in knowledge.cases():
-        blob = case["held"] + " " + case["why"] + " " + case["facts"]
-        if c["act"] == "Constitution" and c["section"] in case["articles"]:
-            out.append(case)
-        elif f"{c['act']} Section {c['section'].split('(')[0]}" in blob or f"{c['act']} Sections" in blob and c["section"] in blob:
-            out.append(case)
-        elif any(r in blob for r in old_refs):
-            out.append(case)
-    return out[:3]
-
-
-def old_equivalent(c: dict) -> str | None:
-    for r in knowledge.conversions():
-        if r["new"] == c["act"] and r["new_sec"] != "—" and r["new_sec"].split("(")[0] == c["section"].split("(")[0]:
-            return f"{r['old']} {r['old_sec']}"
-    return None
-
-
-def _pick(results: list[dict]) -> list[dict]:
-    if not results:
-        return []
-    top = results[0]["score"]
-    keep = [r for r in results if r["score"] >= 0.8 * top or r["referenced"]]
-    return keep[:3]
-
-
-def _first_sentences(text: str, n: int = 2) -> str:
-    parts = re.split(r"(?<=[.!?])\s+", text)
-    return " ".join(parts[:n])
-
-
-def offline_answer(results: list[dict], trace: dict, exam: bool) -> str:
-    if not trace["confident"]:
-        return NOT_FOUND
-    picks = _pick(results)
-    lines = ["### Plain-language answer"]
-    for n in trace["conversions"]:
-        lines.append(f"> {n}")
-    for r in picks:
-        lines.append(f"- {r['plain']} **[{r['act']}, {'Article' if r['unit'] == 'Article' else 'Section'} {r['section']}]**")
-    if exam:
-        lines.append("\n### Exam-ready notes")
-        for r in picks:
-            lines.append(f"\n**{r['citation']} — {r['title']}**\n")
-            lines.append(f"- *Provision:* {_first_sentences(r['text'], 3)}")
-            oe = old_equivalent(r)
-            if oe:
-                lines.append(f"- *Old law equivalent:* {oe}")
-            cs = related_cases(r)
-            if cs:
-                lines.append("- *Cases to cite:* " + "; ".join(f"{c['name']} ({c['year']})" for c in cs))
-    lines.append("\n### Relevant sections")
-    for r in picks:
-        lines.append(f"- **{r['citation']}** — {r['title']}")
-    return "\n".join(lines)
+@dataclass
+class Turn:
+    route: str
+    text: str = ""
+    stream: Iterator[str] | None = None
+    results: list[dict] = field(default_factory=list)
+    trace: dict | None = None
+    engine: str = "Offline engine"
+    confidence: str = ""
+    followups: list[str] = field(default_factory=list)
+    web: dict | None = None
+    note: str | None = None
+    error: str | None = None
+    resolved: str = ""
+    unverified: list[str] = field(default_factory=list)
+    topics: list[str] = field(default_factory=list)
 
 
 def verify_citations(answer: str, context: list[dict]) -> list[str]:
-    """Return citations in the answer that are NOT among the retrieved context sections."""
-    allowed = {(c["act"].lower(), c["section"].lower().replace(" ", "")) for c in context}
+    """Section-style citations in an answer that are NOT among the retrieved documents."""
+    allowed = {(d["act"].lower(), str(d["section"]).lower().replace(" ", "")) for d in context if d.get("type") == "section"}
     bad = []
-    for act, _, sec in _CITE.findall(answer):
-        key = (act.strip().lower(), sec.strip().lower().replace(" ", ""))
+    for act, unit, sec in _CITE.findall(answer):
+        key = (act.strip().lower(), (sec.strip() if unit in ("Section", "Article") else f"{unit} {sec}".strip()).lower().replace(" ", ""))
         if key not in allowed and not any(key[0] == a and key[1].split("(")[0] == s.split("(")[0] for a, s in allowed):
-            bad.append(f"{act.strip()}, {sec.strip()}")
+            bad.append(f"{act.strip()}, {unit} {sec.strip()}".strip())
     return bad
 
 
-def ask(question: str, act_filter: str | None = None, exam: bool = False, answer_lang: str | None = None) -> dict:
-    results, trace = trace_retrieve(question, k=5, act_filter=act_filter)
+def _history_text(history: list[dict], limit: int = 6) -> str:
+    lines = []
+    for m in (history or [])[-limit:]:
+        who = "User" if m.get("role") == "user" else "LAWTRACE"
+        text = re.sub(r"\s+", " ", str(m.get("content", "")))[:400]
+        lines.append(f"{who}: {text}")
+    return "\n".join(lines) or "(start of conversation)"
+
+
+def _context_docs(results: list[dict], limit: int = 8) -> list[dict]:
+    docs, seen = [], set()
+    for r in results:
+        if r["id"] not in seen:
+            docs.append(r)
+            seen.add(r["id"])
+        if r["type"] in ("guide", "concept"):
+            for ref in r.get("refs", [])[:3]:
+                d = knowledge.by_id().get(ref)
+                if d and ref not in seen:
+                    docs.append(d)
+                    seen.add(ref)
+    return docs[:limit]
+
+
+def _context_text(docs: list[dict]) -> str:
+    blocks = []
+    for d in docs:
+        if d["type"] == "section":
+            head = f"{knowledge.bracket(d)} {d['act_name']} ({d['year']}): {d['title']}"
+            body = d["text"]
+        elif d["type"] == "guide":
+            head = f"{knowledge.bracket(d)}"
+            body = d["plain"] + " Steps: " + " ".join(f"({n}) {s}" for n, s in enumerate(d["steps"], 1))
+            if d.get("helplines"):
+                body += " Helplines: " + "; ".join(d["helplines"])
+        elif d["type"] == "case":
+            head = f"{knowledge.bracket(d)}"
+            body = f"Facts: {d['facts']} Held: {d['held']} Why it matters: {d['why']}"
+        else:
+            head = f"{knowledge.bracket(d)}"
+            body = f"{d['plain']} {d['text']}"
+        blocks.append(f"{head}\n{body}")
+    return "\n\n".join(blocks)
+
+
+def _guarded(turn: Turn, source: Iterator[str], fallback: str, context: list[dict] | None) -> Iterator[str]:
+    """Stream from the AI engine; if it fails, fall back to the offline answer without breaking the chat."""
+    parts: list[str] = []
+    try:
+        for piece in source:
+            parts.append(piece)
+            yield piece
+        turn.text = "".join(parts)
+        if not turn.text.strip():
+            raise llm.LLMError("The AI engine returned an empty answer.")
+    except llm.LLMError as e:
+        turn.error = str(e)
+        notice = f"\n\n*{e} Showing LAWTRACE's own answer instead.*\n\n" if parts else f"*{e} Showing LAWTRACE's own answer instead.*\n\n"
+        yield notice + fallback
+        turn.text = "".join(parts) + notice + fallback
+        turn.engine = "Offline engine (fallback)"
+        return
+    if context is not None:
+        turn.unverified = verify_citations(turn.text, context)
+
+
+def respond(question: str, history: list[dict] | None = None, *, act_filter: str | None = None, exam: bool = False,
+            answer_lang: str | None = None, engine: llm.Engine | None = None, stream: bool = False) -> Turn:
+    history = history or []
+    engine = engine or llm.resolve_engine()
+    q = question.strip()
+
+    if conversation.is_crisis(q):
+        return Turn(route="crisis", text=conversation.CRISIS_REPLY, engine="LAWTRACE")
+    kind = conversation.smalltalk_kind(q)
+    if kind:
+        fu = composer.STARTERS if kind in ("greeting", "capabilities", "identity", "ack") else []
+        return Turn(route="smalltalk", text=conversation.REPLIES[kind], engine="LAWTRACE", followups=fu)
+    util = conversation.utility_answer(q)
+    if util:
+        return Turn(route="utility", text=util, engine="LAWTRACE")
+
+    res = conversation.resolve(q, history, idf=get_index().bm25.idf)
+    results, trace = search(res.query, k=6, act_filter=act_filter)
+    trace["question"] = q
+    trace["followup"] = res.followup
+    trace["resolved"] = res.query if res.followup else ""
+    route = conversation.route_from_trace(trace)
     lang_code = answer_lang or trace["lang"]
     language = LANG_NAMES.get(lang_code, "English")
-    trace["cited"] = [r["citation"] for r in _pick(results)] if trace["confident"] else []
-    out = {"results": results, "trace": trace, "mode": llm.provider_label(), "unverified": [], "error": None}
+    greet = "Hi! " if res.greeting_prefix else ""
+    turn = Turn(route=route, results=results if route != "general" else [], trace=trace, engine=engine.label,
+                confidence=trace["confidence"], resolved=trace["resolved"],
+                topics=[r["title"] for r in results[:2]] if route != "general" else [])
 
-    if llm.available() and trace["confident"]:
-        context = "\n\n".join(f"{_ctx_label(c)} {c['act_name']} ({c['year']}) — {c['title']}\n{c['text']}" for c in results)
-        conv = ("CONVERSIONS\n" + "\n".join(trace["conversions"]) + "\n\n") if trace["conversions"] else ""
-        prompt = prompts.ANSWER.format(context=context, conversions=conv, question=question,
-                                       style=prompts.STYLE_EXAM if exam else prompts.STYLE_PLAIN)
-        try:
-            text = llm.generate(prompts.SYSTEM.format(language=language), prompt)
-            out["answer"] = text
-            out["unverified"] = verify_citations(text, results)
-            return out
-        except llm.LLMError as e:
-            out["error"] = str(e)
-            out["mode"] = "Offline (model unavailable)"
-    out["answer"] = offline_answer(results, trace, exam)
-    if lang_code != "en" and not llm.available():
-        out["note"] = f"Answers in {language} need a language model. Add a GEMINI_API_KEY to get replies in {language}."
-    return out
+    if route == "general":
+        task = bool(conversation.TASK_REQUEST.search(q))
+        if engine.available:
+            system = prompts.SYSTEM_GENERAL.format(language=language)
+            prompt = prompts.GENERAL.format(history=_history_text(history), question=q)
+            fallback = composer.general_offline(q, None, task)
+            return _run(turn, engine, system, prompt, fallback, None, stream, prefix=greet)
+        wiki = web.lookup(q) if (get_settings().web_fallback and not task) else None
+        turn.web = wiki
+        turn.engine = "Wikipedia" if wiki else "Offline engine"
+        turn.text = greet + composer.general_offline(q, wiki, task)
+        return turn
+
+    turn.followups = composer.followups(results, trace, route)
+    offline = greet + composer.compose(results, trace, route, exam=exam, engine_available=engine.available)
+    if lang_code != "en" and not engine.available:
+        turn.note = f"Answers in {language} need the AI engine. Add a free Gemini key in Settings to get replies in {language}."
+    if not engine.available:
+        turn.text = offline
+        return turn
+    ctx = _context_docs(results)
+    conv = ("CONVERSIONS\n" + "\n".join(trace["conversions"]) + "\n\n") if trace["conversions"] else ""
+    system = prompts.SYSTEM_LEGAL.format(language=language)
+    prompt = prompts.ANSWER.format(history=_history_text(history), context=_context_text(ctx), conversions=conv,
+                                   question=q, style=prompts.STYLE_EXAM if exam else "")
+    return _run(turn, engine, system, prompt, offline, ctx, stream, prefix="")
+
+
+def _run(turn: Turn, engine: llm.Engine, system: str, prompt: str, fallback: str, ctx, stream: bool, prefix: str = "") -> Turn:
+    def source():
+        if prefix:
+            yield prefix
+        yield from llm.stream(engine, system, prompt)
+
+    gen = _guarded(turn, source(), fallback, ctx)
+    if stream:
+        turn.stream = gen
+        return turn
+    for _ in gen:  # drain
+        pass
+    return turn
+
+
+def ask(question: str, act_filter: str | None = None, exam: bool = False, answer_lang: str | None = None,
+        history: list[dict] | None = None, engine: llm.Engine | None = None) -> dict:
+    """Non-streaming convenience wrapper (evaluation, tests, scripts)."""
+    t = respond(question, history, act_filter=act_filter, exam=exam, answer_lang=answer_lang, engine=engine)
+    return {"answer": t.text, "results": t.results, "trace": t.trace or {"confident": False, "confidence": "", "references": []},
+            "mode": t.engine, "route": t.route, "unverified": t.unverified, "error": t.error, "note": t.note,
+            "followups": t.followups, "confidence": t.confidence, "web": t.web}
