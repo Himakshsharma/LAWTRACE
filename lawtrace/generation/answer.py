@@ -93,8 +93,12 @@ def _context_text(docs: list[dict]) -> str:
     return "\n\n".join(blocks)
 
 
-def _guarded(turn: Turn, source: Iterator[str], fallback: str, context: list[dict] | None) -> Iterator[str]:
-    """Stream from the AI engine; if it fails, fall back to the offline answer without breaking the chat."""
+def _guarded(turn: Turn, source: Iterator[str], fallback, context: list[dict] | None,
+             meta: dict | None = None) -> Iterator[str]:
+    """Stream from the AI engine; if it fails, fall back to the offline answer without breaking the chat.
+
+    `fallback` is the offline answer, or a function that builds it only when needed (it may look things up).
+    """
     parts: list[str] = []
     try:
         for piece in source:
@@ -105,11 +109,16 @@ def _guarded(turn: Turn, source: Iterator[str], fallback: str, context: list[dic
             raise llm.LLMError("The AI engine returned an empty answer.")
     except llm.LLMError as e:
         turn.error = str(e)
-        notice = f"\n\n*{e} Showing LAWTRACE's own answer instead.*\n\n" if parts else f"*{e} Showing LAWTRACE's own answer instead.*\n\n"
+        fallback = fallback() if callable(fallback) else fallback
+        msg = f"*{e} Here's LAWTRACE's own answer instead.*\n\n"
+        notice = ("\n\n" + msg) if parts else msg
         yield notice + fallback
         turn.text = "".join(parts) + notice + fallback
-        turn.engine = "Offline engine (fallback)"
+        if turn.engine not in ("Wikipedia",):
+            turn.engine = "Offline engine (fallback)"
         return
+    if meta and meta.get("model"):
+        turn.engine = f"{meta['model']} · free"
     if context is not None:
         turn.unverified = verify_citations(turn.text, context)
 
@@ -148,7 +157,14 @@ def respond(question: str, history: list[dict] | None = None, *, act_filter: str
         if engine.available:
             system = prompts.SYSTEM_GENERAL.format(language=language)
             prompt = prompts.GENERAL.format(history=_history_text(history), question=q)
-            fallback = composer.general_offline(q, None, task)
+
+            def fallback() -> str:  # only runs if the AI engine fails
+                wiki = web.lookup(q) if (get_settings().web_fallback and not task) else None
+                turn.web = wiki
+                if wiki:
+                    turn.engine = "Wikipedia"
+                return composer.general_offline(q, wiki, task, busy=True)
+
             return _run(turn, engine, system, prompt, fallback, None, stream, prefix=greet)
         wiki = web.lookup(q) if (get_settings().web_fallback and not task) else None
         turn.web = wiki
@@ -159,7 +175,7 @@ def respond(question: str, history: list[dict] | None = None, *, act_filter: str
     turn.followups = composer.followups(results, trace, route)
     offline = greet + composer.compose(results, trace, route, exam=exam, engine_available=engine.available)
     if lang_code != "en" and not engine.available:
-        turn.note = f"Answers in {language} need the AI engine. Add a free Gemini key in Settings to get replies in {language}."
+        turn.note = f"Answers in {language} need the AI engine. Turn on the free AI engine in Settings to get replies in {language}."
     if not engine.available:
         turn.text = offline
         return turn
@@ -171,13 +187,15 @@ def respond(question: str, history: list[dict] | None = None, *, act_filter: str
     return _run(turn, engine, system, prompt, offline, ctx, stream, prefix="")
 
 
-def _run(turn: Turn, engine: llm.Engine, system: str, prompt: str, fallback: str, ctx, stream: bool, prefix: str = "") -> Turn:
+def _run(turn: Turn, engine: llm.Engine, system: str, prompt: str, fallback, ctx, stream: bool, prefix: str = "") -> Turn:
+    meta: dict = {}
+
     def source():
         if prefix:
             yield prefix
-        yield from llm.stream(engine, system, prompt)
+        yield from llm.stream(engine, system, prompt, meta=meta)
 
-    gen = _guarded(turn, source(), fallback, ctx)
+    gen = _guarded(turn, source(), fallback, ctx, meta)
     if stream:
         turn.stream = gen
         return turn

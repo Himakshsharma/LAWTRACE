@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1 — free AI built in, no key needed (December 2026)
+- New **free AI engine** that needs no API key, account or payment: open models on OVHcloud AI Endpoints' anonymous tier (Mistral Small 3.2, GPT-OSS 120B, DeepSeek V4.1 Flash, Gemma 4, Qwen 3.5), rotated to stay within the free limits, with Pollinations as backup.
+- Automatic failover: a rate-limited model rests and the next one answers; an unreachable server is skipped at once; if every free service is busy, LAWTRACE's offline engine answers legal questions and Wikipedia answers general ones, so the chat never breaks.
+- On by default, so open conversation, creative requests and Hindi replies work for every visitor. The answer shows which model wrote it.
+- Privacy switch in **Ask → Settings** turns the free engine off for a visitor; `FREE_AI=false` turns it off for the whole deployment.
+- Your own key is now optional, under **Settings → Use your own API key**.
+- 10 new tests for the free engine (parsing, failover, cool-downs, reasoning-tag removal, fallback).
+
 ## v2.0 — conversational RAG (December 2026)
 
 ### Conversation

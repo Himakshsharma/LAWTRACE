@@ -150,28 +150,32 @@ def compose(results: list[dict], trace: dict, route: str, exam: bool = False, en
     else:
         lines += _section_answer([p for p in picks if p["type"] == "section"] or [top], exam, kind)
     if route == "partial":
-        tip = " or connect the AI engine in Settings for a broader answer" if not engine_available else ""
+        tip = " or turn on the free AI engine in Settings for a broader answer" if not engine_available else ""
         lines.append(f"\nIf this isn't what you meant, try adding what happened and what you want to do{tip}. {LEGAL_AID}")
     return "\n".join(lines).strip()
 
 
 def no_match(engine_available: bool) -> str:
-    tip = "" if engine_available else " Connecting the AI engine in Settings lets me answer more broadly."
+    tip = "" if engine_available else " Turning on the free AI engine in Settings lets me answer more broadly."
     return ("I couldn't find this in the LAWTRACE law library. Try describing what happened and what you want to do, "
             f"for example *\"my employer hasn't paid my salary for two months\"*.{tip} {LEGAL_AID}")
 
 
-def general_offline(question: str, wiki: dict | None, task_request: bool) -> str:
+def general_offline(question: str, wiki: dict | None, task_request: bool, busy: bool = False) -> str:
+    """Answer a non-legal question without the AI engine: Wikipedia if it knows, otherwise an honest note.
+
+    busy=True means the AI engine is on but couldn't answer just now; otherwise it is switched off.
+    """
     if wiki:
         return (f"{wiki['extract']}\n\n*From Wikipedia: [{wiki['title']}]({wiki['url']})*\n\n"
                 "I'm a law assistant, so for anything legal I can give you exact sections. Ask away.")
+    fix = ("Please try again in a minute." if busy else
+           "Turn on **Free AI engine** in **Settings** (no key or sign-up needed) and I can help with this too.")
     if task_request:
-        return ("That's a creative or general task, and I need the AI engine for that. Open **Settings** and add a free "
-                "Gemini key (from aistudio.google.com) to unlock open conversation.\n\nMeanwhile, I can answer legal "
+        return (f"That's a creative or general task, which needs the AI engine. {fix}\n\nMeanwhile, I can answer legal "
                 "questions, simplify clauses, draft letters like an RTI application, or read your PDFs.")
-    return ("That's outside my law library, and I couldn't find a reliable answer for it right now. Add a free Gemini key "
-            "in **Settings** and I can answer general questions too.\n\nFor anything about Indian law, ask me directly; "
-            "I'll cite the exact section.")
+    return (f"That's outside my law library, and I couldn't find a reliable answer for it right now. {fix}\n\n"
+            "For anything about Indian law, ask me directly; I'll cite the exact section.")
 
 
 def followups(results: list[dict], trace: dict, route: str) -> list[str]:

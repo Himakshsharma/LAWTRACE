@@ -6,7 +6,8 @@ Providers
     openrouter OpenRouter, OpenAI-compatible (many free models)         key starts with 'sk-or-'
     openai   OpenAI or any OpenAI-compatible endpoint (LLM_BASE_URL)    key starts with 'sk-'
     ollama   a local model                                              LLM_PROVIDER=ollama
-    offline  no model: LAWTRACE composes answers from retrieved text
+    free     free public AI services, no key or account (see free_ai.py)  the default without a key
+    offline  no model: LAWTRACE composes answers from retrieved text      LLM_PROVIDER=offline
 
 The key comes from Streamlit secrets / environment, or from the visitor's own key entered in the
 app ("bring your own key"), which lives only in that browser session and is never stored or logged.
@@ -21,6 +22,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from ..config import get_settings
+from . import free_ai
 
 log = logging.getLogger(__name__)
 
@@ -38,7 +40,7 @@ class LLMError(RuntimeError):
 
 @dataclass(frozen=True)
 class Engine:
-    provider: str                 # gemini | groq | openrouter | openai | ollama | offline
+    provider: str                 # gemini | groq | openrouter | openai | ollama | free | offline
     model: str = ""
     api_key: str = ""
     base_url: str = ""
@@ -52,6 +54,8 @@ class Engine:
     def label(self) -> str:
         if not self.available:
             return "Offline engine"
+        if self.provider == "free":
+            return "Free AI engine"
         names = {"gemini": "Gemini", "groq": "Groq", "openrouter": "OpenRouter", "openai": "OpenAI", "ollama": "Ollama"}
         own = " · your key" if self.source == "session" else ""
         return f"{names.get(self.provider, self.provider)} · {self.model}{own}"
@@ -70,8 +74,8 @@ def detect_provider(key: str) -> str:
     return "unknown"
 
 
-def resolve_engine(session_key: str | None = None) -> Engine:
-    """Pick the engine: the visitor's own key first, then the server's configuration."""
+def resolve_engine(session_key: str | None = None, allow_free: bool = True) -> Engine:
+    """Pick the engine: the visitor's own key, then the server's key, then the free keyless engine."""
     s = get_settings()
     if session_key and session_key.strip():
         p = detect_provider(session_key)
@@ -90,6 +94,8 @@ def resolve_engine(session_key: str | None = None) -> Engine:
         if key and s.llm_provider in (p, "auto", ""):
             base, model = DEFAULTS[p]
             return Engine(p, s.llm_model or model, key, s.llm_base_url or base)
+    if allow_free and s.free_ai and s.llm_provider in ("free", "auto", ""):
+        return Engine("free", "auto")
     return Engine("offline")
 
 
@@ -114,9 +120,20 @@ def _friendly(e: Exception) -> str:
     return f"The AI engine returned an error: {msg[:160]}"
 
 
-def stream(engine: Engine, system: str, prompt: str, temperature: float = 0.3) -> Iterator[str]:
-    """Yield the answer text in pieces. Raises LLMError (before or during streaming)."""
-    if engine.provider == "gemini":
+def stream(engine: Engine, system: str, prompt: str, temperature: float = 0.3, meta: dict | None = None) -> Iterator[str]:
+    """Yield the answer text in pieces. Raises LLMError (before or during streaming).
+
+    `meta`, if given, receives {"model": …} naming the model that actually answered (free engine).
+    """
+    if engine.provider == "free":
+        produced = False
+        try:
+            for piece in free_ai.stream(system, prompt, temperature, meta):
+                produced = True
+                yield piece
+        except free_ai.FreeAIError as e:
+            raise LLMError("The free AI service stopped mid-answer." if produced else str(e)) from e
+    elif engine.provider == "gemini":
         yield from _gemini_stream(engine, system, prompt, temperature)
     elif engine.provider in DEFAULTS:
         yield from _openai_stream(engine, system, prompt, temperature)

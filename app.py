@@ -37,11 +37,12 @@ ss.setdefault("notebook", [])
 ss.setdefault("quiz_seed", random.randint(0, 10_000))
 ss.setdefault("ask_times", [])
 ss.setdefault("byok", "")
+ss.setdefault("free_ai", True)
 ss.setdefault("doc_chat", [])
 
 
 def engine() -> llm.Engine:
-    return llm.resolve_engine(ss.get("byok") or None)
+    return llm.resolve_engine(ss.get("byok") or None, allow_free=ss.get("free_ai", True))
 
 
 def enter(section: str = "Ask") -> None:
@@ -127,26 +128,39 @@ def settings_popover() -> None:
         st.toggle("Exam-ready answers", key="exam", help="Adds provisions, old-law equivalents and cases to cite")
         st.selectbox("Answer in", ["Same as my question", "English", "Hindi"], key="answer_lang")
         st.divider()
-        eng = engine()
         st.markdown("**AI engine**")
-        if eng.available:
-            st.caption(f"Connected: {eng.label}. LAWTRACE answers any question, grounded in the law library for legal ones.")
+        # A separate widget key keeps the choice when the Ask page (and this widget) isn't on screen.
+        st.toggle("Free AI engine", value=ss.free_ai, key="free_ai_toggle",
+                  on_change=lambda: ss.update(free_ai=ss.free_ai_toggle),
+                  help="Open conversation, any question, replies in Hindi. No key or sign-up needed.")
+        eng = engine()
+        if eng.provider == "free":
+            st.caption("On, with no key or sign-up. To write each reply, your question and the matching law text are sent to "
+                       "free public AI services (OVHcloud AI Endpoints in the EU, or Pollinations). Leave out personal details. "
+                       "If they're busy, LAWTRACE answers from its own library.")
+        elif eng.available:
+            st.caption(f"Connected: {eng.label}.")
         else:
-            st.caption("Offline: LAWTRACE answers from its law library and Wikipedia. Add a key to unlock open conversation "
-                       "and replies in Hindi. Get a free Gemini key at aistudio.google.com.")
-        key = st.text_input("Your API key (Gemini, Groq or OpenRouter)", type="password", key="byok_input",
-                            placeholder="Paste a key to use it in this session only")
-        c1, c2 = st.columns(2)
-        if c1.button("Use key", key="byok_use", disabled=not key):
-            if llm.detect_provider(key) == "unknown":
-                st.error("That doesn't look like a Gemini (AIza…), Groq (gsk_…) or OpenRouter (sk-or-…) key.")
-            else:
-                ss.byok = key.strip()
-                st.rerun()
-        if c2.button("Remove key", key="byok_clear", disabled=not ss.byok):
-            ss.byok = ""
+            st.caption("Off: LAWTRACE answers from its law library on its own, and from Wikipedia for general questions. "
+                       "Nothing you type leaves this app except Wikipedia searches.")
+        with st.expander("Use your own API key (optional)"):
+            byok_form()
+
+
+def byok_form() -> None:
+    key = st.text_input("Gemini, Groq or OpenRouter key", type="password", key="byok_input",
+                        placeholder="Paste a key to use it in this session only")
+    c1, c2 = st.columns(2)
+    if c1.button("Use key", key="byok_use", disabled=not key):
+        if llm.detect_provider(key) == "unknown":
+            st.error("That doesn't look like a Gemini (AIza…), Groq (gsk_…) or OpenRouter (sk-or-…) key.")
+        else:
+            ss.byok = key.strip()
             st.rerun()
-        st.caption("Your key stays in this browser session only. It is never saved or logged.")
+    if c2.button("Remove key", key="byok_clear", disabled=not ss.byok):
+        ss.byok = ""
+        st.rerun()
+    st.caption("Your key stays in this browser session only. It is never saved or logged.")
 
 
 def render_answer(m: dict, i: int, last: bool) -> None:
@@ -172,7 +186,7 @@ def render_answer(m: dict, i: int, last: bool) -> None:
                     ss.pending = f
                     st.rerun()
     if m["route"] in ("legal", "partial", "general"):
-        acts = st.columns([1, 1, 4])
+        acts = st.columns([1, 1.6, 3.4])
         with acts[0]:
             with st.container(key=f"act_save_{i}"):
                 if st.button("Save", key=f"save_{i}", icon=":material/bookmark_add:"):
@@ -522,7 +536,7 @@ def tool_simplify() -> None:
             ss.simplify_text = text
     text = st.text_area("Legal text", key="simplify_text", height=150, placeholder="Paste a section, clause or paragraph…")
     use_model = st.toggle("Also write a full plain-language rewrite with AI", value=eng.available, disabled=not eng.available,
-                          help=None if eng.available else "Add an AI key in Ask → Settings to enable this")
+                          help=None if eng.available else "Turn on the free AI engine in Ask → Settings to enable this")
     if not text.strip():
         empty("Paste text above or pick a sample. Underlined words show a plain meaning when you hover over them.")
         return
@@ -670,7 +684,7 @@ def about_how() -> None:
     idx = warm_index()
     st.markdown("LAWTRACE is a **retrieval-augmented generation (RAG)** system. It searches its law library first and answers "
                 "only from what it finds, citing every source. For everyday questions that aren't about law, it hands over to a "
-                "general AI engine, or to Wikipedia when no engine is connected.")
+                "general AI engine (free, no key needed), or to Wikipedia when the engine is off or busy.")
     st.markdown(ui.pipeline(), unsafe_allow_html=True)
     s = knowledge.stats()
     c = st.columns(4)
@@ -732,15 +746,23 @@ def about_engine() -> None:
     eng = engine()
     st.markdown(ui.engine_status(eng.label, eng.available), unsafe_allow_html=True)
     st.markdown("""
-LAWTRACE works without any AI key: it answers from its law library and uses Wikipedia for general questions.
-Connecting an AI engine adds open conversation, richer explanations and replies in Hindi.
+**Nothing to set up.** LAWTRACE's AI engine works out of the box, with no key, account or payment:
 
-**For everyone using this deployment (the site owner):**
-1. Get a free Gemini key at **aistudio.google.com** → *Get API key* → *Create API key*.
-2. On **share.streamlit.io**, open this app → **⋮ → Settings → Secrets**, and paste: `GEMINI_API_KEY = "your-key"`
-3. Save. The app restarts and the status turns green.
+| Step | What answers |
+|---|---|
+| 1 | **OVHcloud AI Endpoints** (EU, GDPR): open models such as Mistral Small 3.2, GPT-OSS 120B and DeepSeek V4.1 Flash, on their free anonymous tier. LAWTRACE rotates between models to stay within the free limits. |
+| 2 | **Pollinations**, a free open-source AI service, if OVHcloud is busy. |
+| 3 | **LAWTRACE's own offline engine** (and Wikipedia for general questions) if both are busy. Legal answers never depend on the AI being up. |
 
-**Just for you, in this session:** open **Ask → Settings** and paste your own Gemini, Groq or OpenRouter key.
+Legal answers are always grounded: the AI only sees the provisions LAWTRACE retrieved and must cite them, and any citation
+outside that set is flagged. Free services have rate limits and no uptime guarantee, which is why the offline engine is always there.
+
+**Privacy:** with the free engine on, your question and the matching law text are sent to the service that writes the reply.
+Turn it off in **Ask → Settings** to keep everything inside LAWTRACE.
+
+**Optional, for higher limits:** a site owner can add `GEMINI_API_KEY`, `GROQ_API_KEY` or `OPENROUTER_API_KEY` under
+**share.streamlit.io → app → ⋮ → Settings → Secrets**, or a visitor can paste their own key in **Ask → Settings** for one session.
+Neither is needed.
 """)
 
 

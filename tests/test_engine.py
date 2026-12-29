@@ -156,7 +156,7 @@ def test_citation_verifier_catches_invented_sections():
 
 
 def test_ai_engine_path_streams_and_verifies(monkeypatch):
-    def fake_stream(engine, system, prompt, temperature=0.3):
+    def fake_stream(engine, system, prompt, temperature=0.3, meta=None):
         assert "CONTEXT" in prompt and "BNS" in prompt
         yield "Murder is punished with death or life imprisonment [BNS, Section 103]. "
         yield "See also [BNS, Section 999]."
@@ -168,7 +168,7 @@ def test_ai_engine_path_streams_and_verifies(monkeypatch):
 
 
 def test_ai_engine_failure_falls_back(monkeypatch):
-    def broken(engine, system, prompt, temperature=0.3):
+    def broken(engine, system, prompt, temperature=0.3, meta=None):
         raise llm.LLMError("The AI engine rejected the API key.")
         yield  # pragma: no cover
 

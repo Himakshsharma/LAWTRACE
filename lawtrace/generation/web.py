@@ -1,6 +1,6 @@
 """Keyless fallback for general (non-legal) questions: a short answer from Wikipedia.
 
-Used only when no AI engine is connected. It is retrieval-augmented too: search Wikipedia,
+Used when the AI engine is switched off or busy. It is retrieval-augmented too: search Wikipedia,
 pick the best-matching article intro, and show it with a link. Never used for legal answers.
 """
 from __future__ import annotations

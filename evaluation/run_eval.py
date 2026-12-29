@@ -24,6 +24,7 @@ import time
 from pathlib import Path
 
 os.environ.setdefault("WEB_FALLBACK", "false")  # evaluation stays offline and deterministic
+os.environ.setdefault("LLM_PROVIDER", "offline")  # no network calls during evaluation
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 

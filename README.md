@@ -17,7 +17,7 @@
 
 | Section | What it does |
 |---|---|
-| **Ask** | A conversational legal assistant. It handles greetings and follow-up questions, understands everyday language, Hindi and Hinglish, answers legal questions from its library with citations, and answers general questions through an AI engine (or Wikipedia when no key is set). A **trace** panel shows each step of the search. Exam-ready mode adds old-law equivalents and cases to cite. |
+| **Ask** | A conversational legal assistant. It handles greetings and follow-up questions, understands everyday language, Hindi and Hinglish, answers legal questions from its library with citations, and answers any other question through its free AI engine (no key or sign-up). A **trace** panel shows each step of the search. Exam-ready mode adds old-law equivalents and cases to cite. |
 | **Library** | 29 bare acts with plain-language notes, 24 step-by-step guides for everyday problems, 38 landmark cases on a timeline, the IPC/CrPC/Evidence Act → BNS/BNSS/BSA converter (103 mappings), Latin maxims and a 90-term glossary. |
 | **Tools** | **Chat with a document**: upload a judgment, act or contract and ask questions with page citations. **Draft a letter**: 8 ready templates (RTI, police complaint, cheque-bounce notice, deposit refund, salary demand, consumer notice, senior-citizen maintenance). **Simplify a clause** and **check an agreement** for unfair terms. |
 | **Study** | Auto-generated practice quizzes and a notebook of saved answers you can export. |
@@ -36,14 +36,14 @@ Question (English / Hindi / Hinglish)
  → 4 retrieval lanes: BM25 · TF-IDF · LSA · expansion lane   (+ optional neural embeddings)
  → weighted reciprocal rank fusion → rerank → MMR diversity → confidence tier
  → route: legal | partial | general
- → answer: AI engine grounded in retrieved sources, or offline composer
+ → answer: free AI engine grounded in retrieved sources (failover across models), or offline composer
  → citation verifier (flags any section the AI cites that wasn't retrieved)
 ```
 
 - **530 searchable documents** of six types: sections, guides, concepts, cases, maxims and glossary terms.
 - **Grounded:** legal answers are built only from retrieved sources; the app says when the library doesn't cover something.
-- **Works with no key:** the offline engine composes cited answers; Wikipedia handles general questions.
-- **Any AI engine:** Gemini, Groq, OpenRouter, OpenAI or a local Ollama model, set by the site owner or by a visitor for their own session.
+- **Free AI built in, no key or sign-up:** open models on OVHcloud AI Endpoints' free anonymous tier (rotated to stay within limits), then Pollinations, then LAWTRACE's own offline engine and Wikipedia. Legal answers never depend on the AI being up.
+- **Optional keys:** Gemini, Groq, OpenRouter, OpenAI or a local Ollama model, for higher limits. Not needed.
 - **Safe:** crisis language gets helplines (Tele-MANAS 14416, 112) before anything else.
 
 ## Evaluation
@@ -67,12 +67,17 @@ streamlit run app.py
 pytest
 ```
 
-## Turn on the AI engine (2 minutes)
+## AI engine: nothing to set up
 
-1. Get a free Gemini key at [Google AI Studio](https://aistudio.google.com/) → *Get API key* → *Create API key*.
-2. On [share.streamlit.io](https://share.streamlit.io), open the app → **⋮ → Settings → Secrets** and paste `GEMINI_API_KEY = "your-key"`. Save.
+LAWTRACE answers everything out of the box, with no API key, account or payment:
 
-Locally, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`. Groq (`GROQ_API_KEY`), OpenRouter (`OPENROUTER_API_KEY`) and OpenAI (`OPENAI_API_KEY`) keys also work. Visitors can paste their own key in **Ask → Settings**; it stays in their browser session only.
+1. **OVHcloud AI Endpoints** (EU, GDPR): open models such as Mistral Small 3.2, GPT-OSS 120B and DeepSeek V4.1 Flash on the free anonymous tier (2 requests per minute per model, so LAWTRACE rotates between models).
+2. **Pollinations**, a free open-source AI service, if OVHcloud is busy.
+3. **LAWTRACE's offline engine** (and Wikipedia for general questions) if both are busy.
+
+With the free engine on, the question and the matching law text are sent to the service that writes the reply; visitors can switch it off in **Ask → Settings**. Set `FREE_AI=false` to turn it off for everyone, or `FREE_AI_OVH_MODELS` to choose models.
+
+Optional, for higher limits: add `GEMINI_API_KEY`, `GROQ_API_KEY` or `OPENROUTER_API_KEY` in Streamlit **Secrets** (or `.streamlit/secrets.toml` locally), or paste a key in **Ask → Settings** for one session.
 
 ## Add the full text of more acts
 
@@ -91,7 +96,7 @@ app.py                     Streamlit app: entrance + Ask, Library, Tools, Study,
 lawtrace/conversation.py   small talk, safety, utilities, follow-up resolution, routing
 lawtrace/data/             acts, sections, guides, concepts, cases, conversions, maxims, glossary (JSON)
 lawtrace/retrieval/        BM25, TF-IDF, LSA, expansion, hybrid fusion + rerank + MMR
-lawtrace/generation/       AI engine providers, prompts, offline composer, Wikipedia fallback, orchestrator
+lawtrace/generation/       AI engines (free keyless lanes + optional keys), prompts, offline composer, Wikipedia, orchestrator
 lawtrace/tools/            document chat, drafting studio, simplifier, clause scanner, converter + quiz
 lawtrace/ingestion/        PDF parser and section-aware chunker
 lawtrace/ui/               theme (CSS) and HTML components

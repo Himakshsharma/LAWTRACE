@@ -36,7 +36,7 @@ def _get(name: str, default: str = "") -> str:
 
 @dataclass(frozen=True)
 class Settings:
-    llm_provider: str        # "auto" | "gemini" | "groq" | "openrouter" | "openai" | "ollama" | "offline"
+    llm_provider: str        # "auto" | "gemini" | "groq" | "openrouter" | "openai" | "ollama" | "free" | "offline"
     gemini_api_key: str
     gemini_model: str
     groq_api_key: str
@@ -46,6 +46,7 @@ class Settings:
     llm_base_url: str        # custom OpenAI-compatible endpoint (optional)
     ollama_url: str
     ollama_model: str
+    free_ai: bool            # use free keyless AI services when no key is set (FREE_AI=false turns this off)
     web_fallback: bool       # answer general questions from Wikipedia when no AI engine is connected
     use_dense: bool          # sentence-transformers embeddings (needs extra install)
     dense_model: str
@@ -66,6 +67,7 @@ def get_settings() -> Settings:
         llm_base_url=_get("LLM_BASE_URL"),
         ollama_url=_get("OLLAMA_URL", "http://localhost:11434"),
         ollama_model=_get("OLLAMA_MODEL", "llama3.1"),
+        free_ai=_get("FREE_AI", "true").lower() != "false",
         web_fallback=_get("WEB_FALLBACK", "true").lower() != "false",
         use_dense=_get("USE_DENSE_EMBEDDINGS", "false").lower() == "true",
         dense_model=_get("DENSE_MODEL", "BAAI/bge-m3"),
