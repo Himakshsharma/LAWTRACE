@@ -20,7 +20,7 @@
 - Says honestly when the library only partly covers a question instead of refusing outright.
 
 ### RAG engine
-- Searches six document types instead of one: sections, step-by-step guides, concepts, cases, maxims and glossary terms (530 documents).
+- Searches six document types instead of one: sections, step-by-step guides, concepts, cases, maxims and glossary terms (532 documents).
 - New retrievers: LSA (latent semantic analysis) and a weighted expansion lane, alongside BM25 and TF-IDF; optional neural embeddings and cross-encoder unchanged.
 - Weighted reciprocal rank fusion (weights chosen by grid search on the dev split), reranking with act mentions, title matches and question-type priors, and MMR diversity.
 - Recognises bare section numbers ("section 144", "498A case") and 30+ act names in references.
@@ -31,7 +31,7 @@
 
 ### Law library
 - 19 new acts: IT Act, DPDP Act, Negotiable Instruments Act, Transfer of Property Act, Hindu Marriage Act, Special Marriage Act, Hindu Succession Act, Domestic Violence Act, Senior Citizens Act, Dowry Prohibition Act, POCSO, SC/ST Act, Juvenile Justice Act, POSH Act, Code on Wages, Motor Vehicles Act, CPC, Limitation Act, Arbitration Act.
-- About 200 new provisions, including more of the Constitution, BNS, BNSS, BSA and Contract Act (312 in total).
+- About 200 new provisions, including more of the Constitution, BNS, BNSS, BSA and Contract Act (314 in total).
 - 24 step-by-step guides for everyday problems (FIR refused, cyber fraud, hacked account, cheque bounce, unpaid salary, divorce, domestic violence, traffic challan, road accident, senior citizens and more), with helplines.
 - 33 concept explainers (cognizable vs non-cognizable, writs, basic structure, res judicata, pith and substance …).
 - 16 more landmark cases (38 in total) and 47 more old-to-new mappings (103 in total).

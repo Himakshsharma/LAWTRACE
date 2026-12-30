@@ -186,14 +186,13 @@ def render_answer(m: dict, i: int, last: bool) -> None:
                     ss.pending = f
                     st.rerun()
     if m["route"] in ("legal", "partial", "general"):
-        acts = st.columns([1, 1.6, 3.4])
-        with acts[0]:
-            with st.container(key=f"act_save_{i}"):
+        # A horizontal container keeps the two actions on one line on phones too (columns would stack).
+        with st.container(horizontal=True, gap="medium", key=f"acts_{i}"):
+            with st.container(key=f"act_save_{i}", width="content"):
                 if st.button("Save", key=f"save_{i}", icon=":material/bookmark_add:"):
                     save_note(m.get("question", "Answer"), m["content"], "Ask")
-        if m["route"] in ("legal", "partial") and not ss.get("exam"):
-            with acts[1]:
-                with st.container(key=f"act_exam_{i}"):
+            if m["route"] in ("legal", "partial") and not ss.get("exam"):
+                with st.container(key=f"act_exam_{i}", width="content"):
                     if st.button("Exam notes", key=f"exam_{i}", icon=":material/school:"):
                         ss.pending = m.get("question", "")
                         ss.pending_exam = True
@@ -263,7 +262,7 @@ def page_ask() -> None:
                         ss.pending = s
                         st.rerun()
             if not eng.available:
-                st.caption("Running on the offline engine. Add a free AI key in Settings to chat about anything.")
+                st.caption("Running on the offline engine. Turn on the free AI engine in Settings (no key needed) to chat about anything.")
         last_assistant = max((n for n, m in enumerate(ss.messages) if m["role"] == "assistant"), default=-1)
         for n, m in enumerate(ss.messages):
             with st.chat_message(m["role"], avatar=AVATAR[m["role"]]):

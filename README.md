@@ -40,7 +40,7 @@ Question (English / Hindi / Hinglish)
  → citation verifier (flags any section the AI cites that wasn't retrieved)
 ```
 
-- **530 searchable documents** of six types: sections, guides, concepts, cases, maxims and glossary terms.
+- **532 searchable documents** of six types: sections, guides, concepts, cases, maxims and glossary terms.
 - **Grounded:** legal answers are built only from retrieved sources; the app says when the library doesn't cover something.
 - **Free AI built in, no key or sign-up:** open models on OVHcloud AI Endpoints' free anonymous tier (rotated to stay within limits), then Pollinations, then LAWTRACE's own offline engine and Wikipedia. Legal answers never depend on the AI being up.
 - **Optional keys:** Gemini, Groq, OpenRouter, OpenAI or a local Ollama model, for higher limits. Not needed.

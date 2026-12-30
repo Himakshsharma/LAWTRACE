@@ -69,3 +69,22 @@ def test_save_to_notebook():
     save = [b for b in at.button if b.key and b.key.startswith("save_")]
     save[0].click().run()
     assert len(at.session_state["notebook"]) == 1
+
+
+def test_free_ai_answer_streams_in_the_app(monkeypatch):
+    """The real app with the free engine on (its network replaced by a fake): streamed answer, model badge, actions."""
+    from lawtrace.generation import free_ai
+
+    def fake_stream(system, prompt, temperature=0.3, meta=None):
+        if meta is not None:
+            meta["model"] = "Test Model via OVHcloud"
+        yield from ["Under [BNS, Section 318] ", "cheating is punishable."]
+
+    monkeypatch.setenv("LLM_PROVIDER", "auto")
+    monkeypatch.setattr(free_ai, "stream", fake_stream)
+    at = app(entered=True, nav="Ask")
+    at.chat_input[0].set_value("What is the punishment for cheating?").run()
+    assert not at.exception, at.exception
+    body = text(at)
+    assert "cheating is punishable" in body and "Test Model via OVHcloud" in body
+    assert at.button(key="save_1") and at.button(key="exam_1")
