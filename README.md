@@ -54,7 +54,7 @@ Question (English / Hindi / Hinglish)
 |---|---|---|---|---|
 | LAWTRACE v2 (full system) | 86.0% (95% CI 74–95%) | 100% | 0.917 | 98% |
 
-Ablation on the same test questions (Hit@1): BM25 only 86.0%, TF-IDF only 83.7%, LSA only 81.4%, v1 hybrid 83.7%, full v2 86.0%. On this curated, keyword-rich library, plain BM25 is a strong baseline and the configurations are statistically tied; the v2 pipeline's gains show on the dev set (88.6% vs 84.3% for BM25) and in conversation handling. Full tables are in `evaluation/results.md` and the app's Evaluation lab. `--ragas` adds RAGAS faithfulness and answer relevancy when an AI key is set.
+Ablation on the same test questions (Hit@1): BM25 only 86.0%, TF-IDF only 83.7%, LSA only 81.4%, v1 hybrid 83.7%, full v2 86.0%. On this curated, keyword-rich library, plain BM25 is a strong baseline and the configurations are statistically tied. No single method is best on both splits: LSA alone leads on dev (91.4%) but is last on test (81.4%), and BM25 ties on test but trails on dev (84.3%). The full v2 system is the only configuration near the top on both (dev 88.6%, test 86.0%), which is why it is the default; its other gains are in conversation handling. Full tables are in `evaluation/results.md` and the app's Evaluation lab. `--ragas` adds RAGAS faithfulness and answer relevancy when an AI key is set.
 
 ![Evaluation lab](assets/screenshot-lab.png)
 
